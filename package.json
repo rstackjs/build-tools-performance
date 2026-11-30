@@ -14,7 +14,6 @@
     "@farmfe/cli": "^1.0.5",
     "@farmfe/core": "1.7.11",
     "@farmfe/plugin-react": "^1.2.6",
-    "@parcel/config-default": "^2.16.4",
     "@pmmmwh/react-refresh-webpack-plugin": "^0.6.3",
     "@rollup/plugin-alias": "^6.0.1",
     "@rollup/plugin-commonjs": "^29.0.3",
@@ -44,7 +43,7 @@
     "gzip-size": "^7.0.0",
     "markdown-table": "^3.1.0",
     "minimizer-webpack-plugin": "^5.14.0",
-    "parcel": "^2.16.4",
+    "parcel": "3.0.0-alpha.5",
     "picocolors": "^1.1.1",
     "postcss": "^8.5.32",
     "postcss-url": "^10.1.4",
@@ -66,8 +65,5 @@
   "packageManager": "pnpm@12.18.0",
   "engines": {
     "node": ">=24.15.0"
-  },
-  "@parcel/resolver-default": {
-    "packageExports": true
   }
 }

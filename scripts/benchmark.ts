@@ -429,7 +429,6 @@ parseToolNames().forEach((name) => {
           startScript: 'start:parcel',
           startedRegex: /Built in (.+)(s|ms)/,
           buildScript: 'build:parcel',
-          binFilePath: 'parcel/lib/bin.js',
         }),
       );
       break;
