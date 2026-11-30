@@ -37,9 +37,6 @@ pnpm --filter react-dashboard generate --force
   Development uses on-demand loading, source maps, and React/CSS HMR; production
   enables JS/CSS minification and tree shaking, disables source maps, and emits
   assets as files. Compiler, chunking, and cache implementations remain native.
-- Parcel also runs the development benchmark. Its 3.0.0-alpha.5 production
-  bundle fails to render the Markdown in the overview route, so build metrics
-  are omitted.
 - Each development session gets a fresh browser context. Cold/warm refers to
   build-tool caches; OS caches are not flushed. Bundle sizes reflect tree shaking,
   minification, and chunking together, rather than a per-library score.
