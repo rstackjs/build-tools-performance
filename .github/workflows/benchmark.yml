@@ -5,11 +5,13 @@ on:
     branches: [main]
     paths-ignore:
       - '**/*.md'
+      - 'assets/charts/**'
 
   push:
     branches: [main]
     paths-ignore:
       - '**/*.md'
+      - 'assets/charts/**'
 
   merge_group:
 
