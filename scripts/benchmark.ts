@@ -45,6 +45,7 @@ process.env.CASE = caseName;
 type BenchmarkConfig = {
   supportedTools: string[];
   defaultTools?: string[];
+  devOnlyTools?: string[];
   dev?: boolean;
   rootFile?: string;
   leafFile?: string;
@@ -164,7 +165,7 @@ class BuildTool {
   public readonly port: number;
   private readonly startScript: string;
   private readonly startedRegex: RegExp;
-  private readonly buildScript: string;
+  public readonly buildScript: string;
   private readonly binFilePath?: string;
 
   constructor({
@@ -482,6 +483,11 @@ parseToolNames().forEach((name) => {
     }
   }
 });
+
+const devOnlyScripts = new Set(config.devOnlyTools?.map((id) => `build:${id}`));
+const productionTools = buildTools.filter(
+  (tool) => !devOnlyScripts.has(tool.buildScript),
+);
 
 const memorySampler = await createMemorySampler();
 const activeCommands = new Set<Command>();
@@ -988,6 +994,7 @@ async function benchAllCases(): Promise<void> {
       if (measurement === 'memory' && iteration < warmupTimes) continue;
       logger.info(`${buildTool.name}: ${measurement} pass`);
       for (const unit of runDev ? ['dev', 'build'] : ['build']) {
+        if (unit === 'build' && !productionTools.includes(buildTool)) continue;
         const context = { tool: buildTool.name, measurement, unit, iteration };
         const persistAttempts = () =>
           writeFileSync(
@@ -1073,8 +1080,9 @@ logger.success('Benchmark finished!\n');
 const getData = function (
   fieldName: keyof PerfMetrics,
   unit: string,
+  tools = buildTools,
 ): string[] | null {
-  const dataset = buildTools.map(({ name }) => summaries[name]?.[fieldName]);
+  const dataset = tools.map(({ name }) => summaries[name]?.[fieldName]);
   if (dataset.some((item) => item === undefined)) return null;
   const normalized = dataset.map((item) => {
     if (typeof item === 'string') return `${item}${unit}`;
@@ -1101,10 +1109,10 @@ const buildMarkdownTable = (columns: Column[]): string => {
   return markdownTable(rows);
 };
 
-const nameColumn: Column = {
+const nameColumn = (tools: BuildTool[]): Column => ({
   title: 'Name',
-  data: buildTools.map(({ name }) => name),
-};
+  data: tools.map(({ name }) => name),
+});
 
 const columnGroups: { label: string; columns: Column[] }[] = [];
 
@@ -1112,7 +1120,7 @@ if (runDev) {
   columnGroups.push({
     label: 'Development metrics',
     columns: [
-      nameColumn,
+      nameColumn(buildTools),
       {
         title: 'Startup (no cache)',
         data: getData('devColdStart', 'ms'),
@@ -1126,25 +1134,36 @@ if (runDev) {
   });
 }
 
-columnGroups.push({
-  label: 'Build metrics',
-  columns: [
-    nameColumn,
-    { title: 'Build (no cache)', data: getData('prodBuild', 'ms') },
-    { title: 'Build (with cache)', data: getData('prodHotBuild', 'ms') },
-    { title: 'Output size', data: getData('outputSize', 'kB') },
-    {
-      title: 'Gzipped size',
-      data: getData('gzippedSize', 'kB'),
-    },
-  ],
-});
+if (productionTools.length) {
+  columnGroups.push({
+    label: 'Build metrics',
+    columns: [
+      nameColumn(productionTools),
+      {
+        title: 'Build (no cache)',
+        data: getData('prodBuild', 'ms', productionTools),
+      },
+      {
+        title: 'Build (with cache)',
+        data: getData('prodHotBuild', 'ms', productionTools),
+      },
+      {
+        title: 'Output size',
+        data: getData('outputSize', 'kB', productionTools),
+      },
+      {
+        title: 'Gzipped size',
+        data: getData('gzippedSize', 'kB', productionTools),
+      },
+    ],
+  });
+}
 
 if (runDev) {
   columnGroups.push({
     label: 'Dev memory (MiB)',
     columns: [
-      nameColumn,
+      nameColumn(buildTools),
       { title: 'Steady (no cache)', data: getData('devColdSteady', 'MiB') },
       { title: 'Steady (with cache)', data: getData('devHotSteady', 'MiB') },
       { title: 'Peak (no cache)', data: getData('devColdPeak', 'MiB') },
@@ -1153,14 +1172,22 @@ if (runDev) {
   });
 }
 
-columnGroups.push({
-  label: 'Build memory (MiB)',
-  columns: [
-    nameColumn,
-    { title: 'Peak (no cache)', data: getData('buildColdPeak', 'MiB') },
-    { title: 'Peak (with cache)', data: getData('buildHotPeak', 'MiB') },
-  ],
-});
+if (productionTools.length) {
+  columnGroups.push({
+    label: 'Build memory (MiB)',
+    columns: [
+      nameColumn(productionTools),
+      {
+        title: 'Peak (no cache)',
+        data: getData('buildColdPeak', 'MiB', productionTools),
+      },
+      {
+        title: 'Peak (with cache)',
+        data: getData('buildHotPeak', 'MiB', productionTools),
+      },
+    ],
+  });
+}
 
 let markdown = `Timing and memory are measured in separate passes.\n\nMemory: process-tree ${memoryKind}, MiB; median, natural GC.\n\n`;
 const failures = attempts.filter((attempt) => !attempt.succeeded);

@@ -6,11 +6,13 @@
   "scripts": {
     "generate": "node generate.mjs",
     "typecheck": "node generate.mjs && tsc --project tsconfig.json",
+    "build:parcel": "node generate.mjs && parcel build index.html --dist-dir dist --no-source-maps",
     "build:rspack": "cross-env NODE_ENV=production rspack build",
     "build:rsbuild": "cross-env NODE_ENV=production rsbuild build",
     "build:webpack": "cross-env NODE_ENV=production webpack build --mode production",
     "build:vite": "cross-env NODE_ENV=production vite build",
     "build:utoo": "cross-env NODE_ENV=production up build",
+    "start:parcel": "node start-parcel.mjs serve index.html --dist-dir dist",
     "start:rspack": "cross-env NODE_ENV=development rspack serve",
     "start:rsbuild": "cross-env NODE_ENV=development rsbuild dev",
     "start:webpack": "cross-env NODE_ENV=development webpack serve --mode development",
