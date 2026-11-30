@@ -4,7 +4,7 @@
   "scripts": {
     "build:rollup": "cross-env NODE_ENV=production rollup --config rollup.config.mjs",
     "build:rolldown": "cross-env NODE_ENV=production rolldown build --config rolldown.config.mjs",
-    "build:parcel": "parcel build index.html",
+    "build:parcel": "parcel build index.html --dist-dir dist --no-source-maps",
     "build:rspack": "rspack build",
     "build:rsbuild": "rsbuild build",
     "build:webpack": "cross-env NODE_ENV=production webpack build",

@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "scripts": {
     "build:farm": "farm build",
-    "build:parcel": "parcel build index.html",
+    "build:parcel": "parcel build index.html --dist-dir dist --no-source-maps",
     "build:rolldown": "cross-env NODE_ENV=production rolldown -c ./rolldown.config.mjs",
     "build:rsbuild": "rsbuild build",
     "build:rspack": "rspack build",
@@ -11,7 +11,7 @@
     "build:vite": "vite build",
     "build:webpack": "cross-env NODE_ENV=production webpack build --mode production",
     "start:farm": "farm start",
-    "start:parcel": "parcel -p 3200 index.html",
+    "start:parcel": "node ../../shared/parcel-dev.mjs serve index.html --port 3200 --dist-dir dist",
     "start:rsbuild": "rsbuild dev",
     "start:rspack": "rspack serve",
     "start:utoo": "cross-env NODE_ENV=development up dev",

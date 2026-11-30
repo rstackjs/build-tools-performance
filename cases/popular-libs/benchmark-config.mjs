@@ -9,9 +9,7 @@ export const config = {
     'esbuild',
     'farm',
     'utoo',
-    // Parcel cannot bundle Zod
-    // https://github.com/parcel-bundler/parcel/issues/10175
-    // 'parcel',
+    'parcel',
   ],
   dev: false,
 };

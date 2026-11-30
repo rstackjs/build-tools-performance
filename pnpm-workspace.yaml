@@ -4,13 +4,10 @@ packages:
 autoInstallPeers: false
 
 allowBuilds:
-  '@parcel/watcher': false
   '@swc/core': false
   core-js: false
   core-js-pure: false
   esbuild: true
-  lmdb: false
-  msgpackr-extract: false
   puppeteer: true
 
 onlyBuiltDependencies:
@@ -21,4 +18,6 @@ minimumReleaseAgeExclude:
   - '@rspack/*'
   - '@rsbuild/*'
   - '@utoo/*'
+  - '@parcel/*'
   - 'webpack'
+  - 'parcel'
