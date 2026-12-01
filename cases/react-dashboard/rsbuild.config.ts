@@ -3,6 +3,7 @@ import { pluginReact } from '@rsbuild/plugin-react';
 import { port, sourceMap } from './settings.mjs';
 
 export default defineConfig({
+  css: true,
   plugins: [pluginReact()],
   html: { template: './index-template.html' },
   // Use Rspack's ordinary shared-chunk rules, without Rsbuild's vendor presets.

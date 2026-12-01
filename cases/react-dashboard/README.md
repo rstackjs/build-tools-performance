@@ -33,7 +33,8 @@ pnpm --filter react-dashboard generate --force
   client-rendered SPA, not an SSR/RSC benchmark.
 - Rspack, Rsbuild, Vite, webpack, and Utoo share the source, Chrome 93 target,
   and CSS Modules styles; each tool handles CSS processing and production
-  minification. Rspack and webpack use their built-in CSS Modules support.
+  minification. Rsbuild and the Rspack CLI use Rspack's built-in CSS Modules
+  support. webpack uses its own built-in CSS Modules support.
   Development uses on-demand loading, source maps, and React/CSS HMR; production
   enables JS/CSS minification and tree shaking, disables source maps, and emits
   assets as files. Compiler, chunking, and cache implementations remain native.
