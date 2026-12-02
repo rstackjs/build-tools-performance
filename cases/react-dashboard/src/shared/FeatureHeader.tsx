@@ -10,8 +10,6 @@ import styles from './FeatureHeader.module.css';
 const savedViewSchema = z.object({ name: z.string().trim().min(3).max(40) });
 
 export function FeatureHeader({
-  title,
-  description,
   query,
   onQueryChange,
   activeOnly,
@@ -21,8 +19,6 @@ export function FeatureHeader({
   page,
   onPageChange,
 }: {
-  title: string;
-  description: string;
   query: string;
   onQueryChange: (value: string) => void;
   activeOnly: boolean;
@@ -39,10 +35,6 @@ export function FeatureHeader({
   const [message, setMessage] = useState('');
   return (
     <header className={styles.header}>
-      <div>
-        <h1 className={styles.title}>{title}</h1>
-        <p className={styles.description}>{description}</p>
-      </div>
       <div className={styles.filters}>
         <input
           aria-label="Filter records"
