@@ -55,7 +55,6 @@ export function ensureGenerated({ force = false } = {}) {
           recordLabel: domain.record,
           unit: domain.unit,
           targetLabel: domain.target,
-          description: `${domain.name}: manage ${feature}, review ${domain.record}s, and track ${domain.target.toLowerCase()}.`,
         },
         null,
         2,
@@ -222,7 +221,7 @@ export function Panel({ query, activeOnly, sort, page }: { query: string; active
     emit(
       `${feature}/page.tsx`,
       `
-import { profile } from './config';
+import Workspace from '../../workspaces/${feature}';
 import { useWorkspaceSearch } from '../../shared/useWorkspaceSearch';
 import { FeatureHeader } from '../../shared/FeatureHeader';
 import styles from '../../shared/Panel.module.css';
@@ -234,12 +233,15 @@ ${panels.map((panel, i) => `import { Panel as Panel${i} } from './${panel}/Panel
 export default function ${title(feature)}Page() {
   const { search: { query, activeOnly, sort, page }, updateSearch } = useWorkspaceSearch();
   return <div data-benchmark-ready="true">
-    <FeatureHeader title="${title(feature)}" description={profile.description} query={query} onQueryChange={query => updateSearch({ query, page: 1 })} activeOnly={activeOnly} onActiveOnlyChange={activeOnly => updateSearch({ activeOnly, page: 1 })} sort={sort} onSortChange={sort => updateSearch({ sort, page: 1 })} page={page} onPageChange={page => updateSearch({ page })} />
+    <Workspace />
     ${feature === 'overview' ? '<Insights />' : ''}
-    ${['approvals', 'procurement', 'releases'].includes(feature) ? '<ApprovalDesk workspace="' + feature + '" />' : ''}
+    ${['approvals', 'procurement', 'releases'].includes(feature) ? `<ApprovalDesk workspace="${feature}" />` : ''}
     ${['reports', 'forecasts'].includes(feature) ? '<ReportStudio />' : ''}
     ${['audit', 'notifications'].includes(feature) ? '<ActivityFeed />' : ''}
+    <details className={styles.supporting}><summary>Supporting metrics</summary>
+    <FeatureHeader query={query} onQueryChange={query => updateSearch({ query, page: 1 })} activeOnly={activeOnly} onActiveOnlyChange={activeOnly => updateSearch({ activeOnly, page: 1 })} sort={sort} onSortChange={sort => updateSearch({ sort, page: 1 })} page={page} onPageChange={page => updateSearch({ page })} />
     <div className={styles.grid}>${panels.map((_, i) => `<Panel${i} query={query} activeOnly={activeOnly} sort={sort} page={page} />`).join('\n')}</div>
+    </details>
   </div>;
 }
 `,

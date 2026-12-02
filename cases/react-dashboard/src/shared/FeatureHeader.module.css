@@ -6,21 +6,6 @@
   margin-bottom: 20px;
 }
 
-.title {
-  font-size: 30px;
-  line-height: 36px;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  color: var(--slate-950);
-}
-
-.description {
-  margin-top: 8px;
-  font-size: 14px;
-  line-height: 20px;
-  color: var(--slate-500);
-}
-
 .filters {
   display: flex;
   flex-wrap: wrap;
