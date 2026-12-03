@@ -233,8 +233,8 @@ importers:
         specifier: ^19.3.0
         version: 19.3.0(@types/react@19.3.0)
       '@utoo/pack-cli':
-        specifier: 1.6.4
-        version: 1.6.4(postcss@8.5.32)
+        specifier: 1.6.12
+        version: 1.6.12(postcss@8.5.32)
       '@vitejs/plugin-react':
         specifier: ^6.3.0
         version: 6.3.0(vite@8.3.8(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2))
@@ -654,8 +654,8 @@ importers:
         specifier: 4.17.12
         version: 4.17.12
       '@utoo/pack':
-        specifier: 1.6.4
-        version: 1.6.4(postcss@8.5.32)
+        specifier: 1.6.12
+        version: 1.6.12(postcss@8.5.32)
       html-webpack-plugin:
         specifier: 5.6.8
         version: 5.6.8(@rspack/core@2.3.5(@swc/helpers@0.5.23))(webpack@5.112.2)
@@ -5053,68 +5053,68 @@ packages:
     peerDependencies:
       react: '>= 16.8.0'
 
-  '@utoo/pack-cli@1.6.4':
-    resolution: {integrity: sha512-MJ/Y0GeND5xhIBTaSBGiZXXUL2K9pqSopsEfXEdtBXDkYjK8X2wO5Qi3YmwmhWmdQbYrUEkCt6vVXafPAolkIA==}
+  '@utoo/pack-cli@1.6.12':
+    resolution: {integrity: sha512-x4Wu401WLH4azc6Q3bw5WOpfXkaU3HKKhPkjSLoaeRKxqWXfJnxW7HnWjAc7N4eRvIWfz2j3+aTwupNhts4F3A==}
     engines: {node: '>= 20'}
     hasBin: true
 
-  '@utoo/pack-darwin-arm64@1.6.4':
-    resolution: {integrity: sha512-Swk7mzwXtP92zMrd6HrMiTKFbdn/dem2c6l7h9i8n2cYPfgxsO6xkumvkhamuGElRxNi/FsW8tpXNkuQDVP6Fw==}
+  '@utoo/pack-darwin-arm64@1.6.12':
+    resolution: {integrity: sha512-M+tgrOX/G141ql6QZz6R1hAT9y8giovNWIJDF73qHrKvoTbqiilXM6RNcea14Xt2G7IY7sZ1oeAzAIkq3tvlQw==}
     engines: {node: '>= 20'}
     cpu: [arm64]
     os: [darwin]
 
-  '@utoo/pack-darwin-x64@1.6.4':
-    resolution: {integrity: sha512-TWYGBEzooVrET5mYaKrP6jnRnIBQ+SCkxyB6c9vPJWbCLCuPewIiFqyvg9pZ+oD9tLTkVnE6scyNCo/nCE3+mw==}
+  '@utoo/pack-darwin-x64@1.6.12':
+    resolution: {integrity: sha512-D53XQ8ZPwDphvZkW4qqvM2zAnjIALK7oVXcCmkW8sRDwVkCWWeMCAKP+g/ISr/A3ZV9HA81ci1YbiM1Hi85KFw==}
     engines: {node: '>= 20'}
     cpu: [x64]
     os: [darwin]
 
-  '@utoo/pack-linux-arm64-gnu@1.6.4':
-    resolution: {integrity: sha512-ceZ6MK8zaQIQQrhPNtsV8z9yff//jHMgnFmoAJJ1bnDTOZPCEWKhIzvj4OLxLrSZX1Yekis7vsMqaJisBK91sg==}
+  '@utoo/pack-linux-arm64-gnu@1.6.12':
+    resolution: {integrity: sha512-Z1MYgWK7PQ9j1Uq8Ig/tY3VIW0oQ5B8+IkSwobwJmTPDNyREUl58BFbq9ZsiYqdMy7CQMcVxt4IAth9V0s+AuQ==}
     engines: {node: '>= 20'}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@utoo/pack-linux-arm64-musl@1.6.4':
-    resolution: {integrity: sha512-yQyY60zaryG9an2MRIa6UPm1cvKZ4qQOxZ9WoJ4zEdEq0ei6zu+VUlEjLKPkEV39rpwp0Usiev+iJ7uc7D85yw==}
+  '@utoo/pack-linux-arm64-musl@1.6.12':
+    resolution: {integrity: sha512-3g9cYt+poUGaIOL/5IwavadpN2hTd/hl7PpLfov7fhIFVvV9613RoPFyU78G2+WFeGjt6oDRDeGN1UbGiufEWw==}
     engines: {node: '>= 20'}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
 
-  '@utoo/pack-linux-x64-gnu@1.6.4':
-    resolution: {integrity: sha512-W5JpfkoI1IwNrCjY3OJrweJY8NctGsvJ23b8MpCM1tncjmhwySDorXB96RXRKdp4uOjzPm8u7HtgXXZEVXz1Fg==}
+  '@utoo/pack-linux-x64-gnu@1.6.12':
+    resolution: {integrity: sha512-G3YVez2RrtyUHHo/CdmNSnWR8V5XYsNTef14v7G+H78nqNcaS+QuWs7I5WlgNJ4AwJN3VjTw3mka2mXxuPXr5g==}
     engines: {node: '>= 20'}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@utoo/pack-linux-x64-musl@1.6.4':
-    resolution: {integrity: sha512-9htqRwIOkiWbO9pZ6Fm1nriopCdwqd35DsuIdoySDgjt1jGCgWsmNk/9rqVMWVUdlhlYtuU1MpIg7qBObjbVlw==}
+  '@utoo/pack-linux-x64-musl@1.6.12':
+    resolution: {integrity: sha512-qZrL0cKbqqhevdvE1Zj3EFJp9nyZAt8lXjy86D+onAp/Ln20CdDH8lFLr8crq/1L02+JFR1VCyF//5c3MwMLTw==}
     engines: {node: '>= 20'}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  '@utoo/pack-shared@1.6.4':
-    resolution: {integrity: sha512-3blNNbMw4p5BCM6X7n9zDDnh0UKnsnU0twdqU6daGTIz6eOrxCaxfus+XL7ABJQ/QrJNBXSSZzyCh50WitGgqw==}
+  '@utoo/pack-shared@1.6.12':
+    resolution: {integrity: sha512-XA/A0r34/vcVBi900CavOA5p8IopuFwKXfo2KxsoNTsnO/ZiFMgDwP8HAkaedm9odG4unsC4+VxNpG1vcKsmLA==}
     engines: {node: '>= 20'}
 
-  '@utoo/pack-win32-x64-msvc@1.6.4':
-    resolution: {integrity: sha512-JmH53vplYdjnrB4ngocKO9lP9ag8MMrO/oFMZDBPLY8IFGE2MOOYAGc/0Wa1EBs1Ow+qnpPGSmnTcQt+ybwO7A==}
+  '@utoo/pack-win32-x64-msvc@1.6.12':
+    resolution: {integrity: sha512-A6oWoggmL8EMP8ovd2QDu3mLloxjZoKs1+/x1oPBAUEbF6IM7TekCtpoORSXrtMoKyGKYW5SD0S9FvDpMjitww==}
     engines: {node: '>= 20'}
     cpu: [x64]
     os: [win32]
 
-  '@utoo/pack@1.6.4':
-    resolution: {integrity: sha512-25bf9zusgnOh4Tx5XYmbshSJsQ0ccn4S/1EDNSXek5Zu3dkvgRGbTZjI+a2LdmzuQdnhvyUsbRaCd6N5sa5Dow==}
+  '@utoo/pack@1.6.12':
+    resolution: {integrity: sha512-rFG3ddv8eJe/M5mFq03Vhi3OysVYupdCv2lNhPXpQ0D7jkVXCKrWwA4eoN8WNmQUtEV3Rsoxr+4yBU7S1Hi4nw==}
     engines: {node: '>= 20'}
     peerDependencies:
       less: ^4.0.0
-      less-loader: ^12.0.0
-      postcss: 8.4.31
+      less-loader: ^11.1.0 || ^12.0.0
+      postcss: ^8.4.31
       resolve-url-loader: ^5.0.0
       sass: 1.54.0
       sass-loader: ^13.2.0
@@ -14439,9 +14439,9 @@ snapshots:
       '@use-gesture/core': 10.3.0
       react: 19.3.1
 
-  '@utoo/pack-cli@1.6.4(postcss@8.5.32)':
+  '@utoo/pack-cli@1.6.12(postcss@8.5.32)':
     dependencies:
-      '@utoo/pack': 1.6.4(postcss@8.5.32)
+      '@utoo/pack': 1.6.12(postcss@8.5.32)
       citty: 0.1.6
     transitivePeerDependencies:
       - bufferutil
@@ -14454,40 +14454,40 @@ snapshots:
       - styled-jsx
       - utf-8-validate
 
-  '@utoo/pack-darwin-arm64@1.6.4':
+  '@utoo/pack-darwin-arm64@1.6.12':
     optional: true
 
-  '@utoo/pack-darwin-x64@1.6.4':
+  '@utoo/pack-darwin-x64@1.6.12':
     optional: true
 
-  '@utoo/pack-linux-arm64-gnu@1.6.4':
+  '@utoo/pack-linux-arm64-gnu@1.6.12':
     optional: true
 
-  '@utoo/pack-linux-arm64-musl@1.6.4':
+  '@utoo/pack-linux-arm64-musl@1.6.12':
     optional: true
 
-  '@utoo/pack-linux-x64-gnu@1.6.4':
+  '@utoo/pack-linux-x64-gnu@1.6.12':
     optional: true
 
-  '@utoo/pack-linux-x64-musl@1.6.4':
+  '@utoo/pack-linux-x64-musl@1.6.12':
     optional: true
 
-  '@utoo/pack-shared@1.6.4':
+  '@utoo/pack-shared@1.6.12':
     dependencies:
       '@babel/code-frame': 7.22.5
       picocolors: 1.1.1
 
-  '@utoo/pack-win32-x64-msvc@1.6.4':
+  '@utoo/pack-win32-x64-msvc@1.6.12':
     optional: true
 
-  '@utoo/pack@1.6.4(postcss@8.5.32)':
+  '@utoo/pack@1.6.12(postcss@8.5.32)':
     dependencies:
       '@babel/code-frame': 7.22.5
       '@hono/node-server': 1.19.14(hono@4.12.21)
       '@hono/node-ws': 1.3.1(@hono/node-server@1.19.14(hono@4.12.21))(hono@4.12.21)
       '@jridgewell/trace-mapping': 0.3.31
       '@swc/helpers': 0.5.23
-      '@utoo/pack-shared': 1.6.4
+      '@utoo/pack-shared': 1.6.12
       browserslist: 4.28.8
       domparser-rs: 0.0.7
       find-up: 4.1.0
@@ -14499,13 +14499,13 @@ snapshots:
       semver: 7.8.5
       ws: 8.21.0
     optionalDependencies:
-      '@utoo/pack-darwin-arm64': 1.6.4
-      '@utoo/pack-darwin-x64': 1.6.4
-      '@utoo/pack-linux-arm64-gnu': 1.6.4
-      '@utoo/pack-linux-arm64-musl': 1.6.4
-      '@utoo/pack-linux-x64-gnu': 1.6.4
-      '@utoo/pack-linux-x64-musl': 1.6.4
-      '@utoo/pack-win32-x64-msvc': 1.6.4
+      '@utoo/pack-darwin-arm64': 1.6.12
+      '@utoo/pack-darwin-x64': 1.6.12
+      '@utoo/pack-linux-arm64-gnu': 1.6.12
+      '@utoo/pack-linux-arm64-musl': 1.6.12
+      '@utoo/pack-linux-x64-gnu': 1.6.12
+      '@utoo/pack-linux-x64-musl': 1.6.12
+      '@utoo/pack-win32-x64-msvc': 1.6.12
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
