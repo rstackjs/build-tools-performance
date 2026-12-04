@@ -14,6 +14,9 @@ export default defineConfig({
   },
   tools: {
     htmlPlugin: { minify: false },
+    rspack: {
+      experiments: { newCache: process.env.RSBUILD_NEW_CACHE !== 'false' },
+    },
   },
   performance: { buildCache: true, printFileSize: false },
   server: { port, strictPort: true },
