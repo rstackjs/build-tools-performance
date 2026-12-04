@@ -1,0 +1,77 @@
+name: Dashboard Rsbuild cache comparison
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [chenjiahan/rsbuild-dashboard-cache]
+
+jobs:
+  benchmark:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    env:
+      NODE_OPTIONS: '--max-old-space-size=4096'
+      PUPPETEER_SKIP_DOWNLOAD: 'true'
+      PUPPETEER_EXECUTABLE_PATH: '/Applications/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing'
+    strategy:
+      fail-fast: true
+      matrix:
+        os: [macos-15]
+        case: [react-dashboard]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 1
+
+      - name: Install Pnpm
+        run: |
+          npm i -g corepack@latest -g --force && corepack enable
+          pnpm -v
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 24.22.2
+
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Test memory sampler
+        run: pnpm test
+
+      - name: Typecheck dashboard
+        if: matrix.case == 'react-dashboard'
+        run: pnpm --filter react-dashboard typecheck
+
+      - name: Run Benchmark
+        env:
+          CASE: react-dashboard
+          TOOLS: rsbuild
+          RUN_TIMES: '5'
+        run: |
+          for mode in false true; do
+            export RSBUILD_NEW_CACHE="$mode"
+            export RESULTS_DIR="results/newCache-$mode"
+            (
+              cd cases/react-dashboard
+              for env in development production; do
+                NODE_ENV="$env" pnpm exec rsbuild inspect --mode "$env"
+                grep -F "newCache: $mode" dist/.rsbuild/rspack.config.web.mjs
+                grep -F "type: 'persistent'" dist/.rsbuild/rspack.config.web.mjs
+              done
+            )
+            pnpm benchmark
+            du -sk cases/react-dashboard/node_modules/.cache/rspack > "$RESULTS_DIR/cache-size-kib.txt"
+            echo "### newCache=$mode" >> "$GITHUB_STEP_SUMMARY"
+            cat "$RESULTS_DIR/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          done
+
+      - name: Upload benchmark samples
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: benchmark-${{ matrix.os }}-${{ matrix.case }}
+          path: results/
+          if-no-files-found: warn

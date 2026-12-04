@@ -34,7 +34,15 @@ jobs:
       fail-fast: true
       matrix:
         os: [macos-15]
-        case: [react-dashboard]
+        case:
+          [
+            react-dashboard,
+            react-1k,
+            react-5k,
+            react-10k,
+            ui-components,
+            popular-libs,
+          ]
 
     steps:
       - name: Checkout
@@ -52,8 +60,15 @@ jobs:
         with:
           node-version: 24.22.2
 
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+
+      - name: Install Global Dependencies
+        run: |
+          npm i cross-env -g
+
       - name: Install Dependencies
-        run: pnpm install --frozen-lockfile
+        run: pnpm install
 
       - name: Test memory sampler
         run: pnpm test
@@ -63,26 +78,13 @@ jobs:
         run: pnpm --filter react-dashboard typecheck
 
       - name: Run Benchmark
-        env:
-          CASE: react-dashboard
-          TOOLS: rsbuild
-          RUN_TIMES: '5'
+        run: cross-env CASE=${{ matrix.case }} pnpm benchmark
+
+      - name: Publish benchmark summary
+        if: always()
         run: |
-          for mode in false true; do
-            export RSBUILD_NEW_CACHE="$mode"
-            export RESULTS_DIR="results/newCache-$mode"
-            (
-              cd cases/react-dashboard
-              for env in development production; do
-                NODE_ENV="$env" pnpm exec rsbuild inspect --mode "$env"
-                grep -F "newCache: $mode" dist/.rsbuild/rspack.config.web.mjs
-                grep -F "type: 'persistent'" dist/.rsbuild/rspack.config.web.mjs
-              done
-            )
-            pnpm benchmark
-            du -sk cases/react-dashboard/node_modules/.cache/rspack > "$RESULTS_DIR/cache-size-kib.txt"
-            echo "### newCache=$mode" >> "$GITHUB_STEP_SUMMARY"
-            cat "$RESULTS_DIR/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          for summary in results/*/summary.md; do
+            if [ -f "$summary" ]; then cat "$summary" >> "$GITHUB_STEP_SUMMARY"; fi
           done
 
       - name: Upload benchmark samples
