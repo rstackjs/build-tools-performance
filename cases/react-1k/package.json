@@ -25,7 +25,7 @@
     "@iconify/react": "^6.0.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router-dom": "^7.18.5"
+    "react-router-dom": "^7.18.7"
   },
   "browserslist": "Chrome >= 93"
 }
