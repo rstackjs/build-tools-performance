@@ -479,8 +479,8 @@ importers:
   cases/react-10k:
     dependencies:
       '@iconify-icons/material-symbols':
-        specifier: ^1.2.59
-        version: 1.2.59
+        specifier: ^2.0.12
+        version: 2.0.12
       '@iconify/react':
         specifier: ^6.0.4
         version: 6.0.4(react@19.3.1)
@@ -497,8 +497,8 @@ importers:
   cases/react-1k:
     dependencies:
       '@iconify-icons/material-symbols':
-        specifier: ^1.2.59
-        version: 1.2.59
+        specifier: ^2.0.12
+        version: 2.0.12
       '@iconify/react':
         specifier: ^6.0.4
         version: 6.0.4(react@19.3.1)
@@ -515,8 +515,8 @@ importers:
   cases/react-5k:
     dependencies:
       '@iconify-icons/material-symbols':
-        specifier: ^1.2.59
-        version: 1.2.59
+        specifier: ^2.0.12
+        version: 2.0.12
       '@iconify/react':
         specifier: ^6.0.4
         version: 6.0.4(react@19.3.1)
@@ -1692,8 +1692,8 @@ packages:
       zod:
         optional: true
 
-  '@iconify-icons/material-symbols@1.2.59':
-    resolution: {integrity: sha512-BwNKTZN9XWtH4S13Kzwrsk+JbfQ7oGSF8ryc4AmxNTeWZ2sW35F5BryRqW4PsQdExrrMbOiXygkxIj4UkE7Uxg==}
+  '@iconify-icons/material-symbols@2.0.12':
+    resolution: {integrity: sha512-fL8R4kCMG5jgWfnRCEgx3Vb1BpcQagPOvrs0AarnCZYcXEzOakft+yVB/hUcwEAU6EYyvYFE34ukDucr57ex3w==}
 
   '@iconify/react@6.0.4':
     resolution: {integrity: sha512-7nKd1eF52E1QGIl46eDWfMNPuTQHUxsXoK2Evgtu5jr386jCWTuWFLHM9vfsTNbUcKp+uq6ao+3skNUalDhH/w==}
@@ -11189,7 +11189,7 @@ snapshots:
       ajv-formats: 2.1.1(ajv@8.20.0)
       zod: 4.6.7
 
-  '@iconify-icons/material-symbols@1.2.59':
+  '@iconify-icons/material-symbols@2.0.12':
     dependencies:
       '@iconify/types': 2.0.0
 
