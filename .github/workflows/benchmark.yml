@@ -16,21 +16,13 @@ jobs:
       fail-fast: false
       matrix:
         os: [macos-15]
-        case:
-          [
-            react-dashboard,
-            react-1k,
-            react-5k,
-            react-10k,
-            ui-components,
-            popular-libs,
-          ]
+        case: [popular-libs, ui-components]
 
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          fetch-depth: 4
+          fetch-depth: 5
 
       - name: Install Pnpm
         run: |
@@ -53,10 +45,11 @@ jobs:
         env:
           CASE: ${{ matrix.case }}
           TOOLS: rspack,rsbuild
+          RUN_TIMES: 7
         run: |
           order="main beta"
           case "$CASE" in
-            react-1k|react-10k|ui-components) order="beta main" ;;
+            popular-libs) order="beta main" ;;
           esac
           for version in $order; do
             ref=HEAD
