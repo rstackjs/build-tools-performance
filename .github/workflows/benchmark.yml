@@ -16,13 +16,13 @@ jobs:
       fail-fast: false
       matrix:
         os: [macos-15]
-        case: [popular-libs, ui-components]
+        case: [react-10k]
 
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          fetch-depth: 5
+          fetch-depth: 6
 
       - name: Install Pnpm
         run: |
@@ -47,11 +47,9 @@ jobs:
           TOOLS: rspack,rsbuild
           RUN_TIMES: 7
         run: |
-          order="main beta"
-          case "$CASE" in
-            popular-libs) order="beta main" ;;
-          esac
-          for version in $order; do
+          # Isolate production builds for the reverse-order repeat.
+          echo 'config.dev = false;' >> "cases/$CASE/benchmark-config.mjs"
+          for version in main beta; do
             ref=HEAD
             if [ "$version" = main ]; then ref=950164f9274da08ce24c86d20bf9382252f70342; fi
             git restore --source="$ref" -- package.json pnpm-lock.yaml
