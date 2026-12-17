@@ -1,26 +1,7 @@
 name: Benchmark
 
 on:
-  pull_request:
-    branches: [main]
-    paths-ignore:
-      - '**/*.md'
-      - 'assets/charts/**'
-
-  push:
-    branches: [main]
-    paths-ignore:
-      - '**/*.md'
-      - 'assets/charts/**'
-
-  merge_group:
-
   workflow_dispatch:
-
-concurrency:
-  # Group by PR to cancel outdated runs; unique run IDs keep non-PR runs independent.
-  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   benchmark:
@@ -31,7 +12,7 @@ jobs:
       PUPPETEER_SKIP_DOWNLOAD: 'true'
       PUPPETEER_EXECUTABLE_PATH: '/Applications/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing'
     strategy:
-      fail-fast: true
+      fail-fast: false
       matrix:
         os: [macos-15]
         case:
@@ -48,7 +29,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          fetch-depth: 1
+          fetch-depth: 3
 
       - name: Install Pnpm
         run: |
@@ -67,24 +48,26 @@ jobs:
         run: |
           npm i cross-env -g
 
-      - name: Install Dependencies
-        run: pnpm install
-
-      - name: Test memory sampler
-        run: pnpm test
-
-      - name: Typecheck dashboard
-        if: matrix.case == 'react-dashboard'
-        run: pnpm --filter react-dashboard typecheck
-
-      - name: Run Benchmark
-        run: cross-env CASE=${{ matrix.case }} pnpm benchmark
-
-      - name: Publish benchmark summary
-        if: always()
+      - name: Compare main and beta
+        env:
+          CASE: ${{ matrix.case }}
+          TOOLS: rspack,rsbuild
         run: |
-          for summary in results/*/summary.md; do
-            if [ -f "$summary" ]; then cat "$summary" >> "$GITHUB_STEP_SUMMARY"; fi
+          order="main beta"
+          case "$CASE" in
+            react-1k|react-10k|ui-components) order="beta main" ;;
+          esac
+          for version in $order; do
+            ref=HEAD
+            if [ "$version" = main ]; then ref=950164f9274da08ce24c86d20bf9382252f70342; fi
+            git restore --source="$ref" -- package.json pnpm-lock.yaml
+            pnpm install --frozen-lockfile
+            node -e "const r = require('node:module').createRequire(require.resolve('@rsbuild/core')); console.log('CLI, core, Rsbuild, nested core:', require('@rspack/cli/package.json').version, require('@rspack/core/package.json').version, require('@rsbuild/core/package.json').version, r('@rspack/core/package.json').version)"
+            pnpm test
+            if [ "$CASE" = react-dashboard ]; then pnpm --filter react-dashboard typecheck; fi
+            RESULTS_DIR="results/$version" pnpm benchmark
+            echo "## $version" >> "$GITHUB_STEP_SUMMARY"
+            cat "results/$version/summary.md" >> "$GITHUB_STEP_SUMMARY"
           done
 
       - name: Upload benchmark samples
