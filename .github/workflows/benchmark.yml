@@ -31,18 +31,10 @@ jobs:
       PUPPETEER_SKIP_DOWNLOAD: 'true'
       PUPPETEER_EXECUTABLE_PATH: '/Applications/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing'
     strategy:
-      fail-fast: true
+      fail-fast: false
       matrix:
         os: [macos-15]
-        case:
-          [
-            react-dashboard,
-            react-1k,
-            react-5k,
-            react-10k,
-            ui-components,
-            popular-libs,
-          ]
+        case: [react-5k, react-10k]
 
     steps:
       - name: Checkout
@@ -78,7 +70,7 @@ jobs:
         run: pnpm --filter react-dashboard typecheck
 
       - name: Run Benchmark
-        run: cross-env CASE=${{ matrix.case }} pnpm benchmark
+        run: cross-env TOOLS=utoo CASE=${{ matrix.case }} pnpm benchmark
 
       - name: Publish benchmark summary
         if: always()
