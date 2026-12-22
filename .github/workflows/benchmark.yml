@@ -1,21 +1,8 @@
 name: Benchmark
 
 on:
-  pull_request:
-    branches: [main]
-    paths-ignore:
-      - '**/*.md'
-      - 'assets/charts/**'
-
   push:
-    branches: [main]
-    paths-ignore:
-      - '**/*.md'
-      - 'assets/charts/**'
-
-  merge_group:
-
-  workflow_dispatch:
+    branches: ['chenjiahan/ci-utoo-react-5k-10k-89fc9dda']
 
 concurrency:
   # Group by PR to cancel outdated runs; unique run IDs keep non-PR runs independent.
