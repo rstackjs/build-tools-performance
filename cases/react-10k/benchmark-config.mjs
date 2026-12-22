@@ -8,8 +8,8 @@ export const config = {
     'parcel',
     'utoo',
   ],
-  // Farm, Parcel and Utoo are not enabled because the CI will fail
-  defaultTools: ['rspack', 'rsbuild', 'vite', 'webpack'],
+  // Farm and Utoo are disabled by default due to CI failures.
+  defaultTools: ['rspack', 'rsbuild', 'vite', 'webpack', 'parcel'],
   rootFile: 'f0.jsx',
   leafFile: 'd0/d0/d0/f0.jsx',
 };
