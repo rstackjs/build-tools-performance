@@ -1,296 +1,335 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="872" viewBox="0 0 1040 872" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="962" viewBox="0 0 1040 962" role="img" aria-labelledby="title description">
 <title id="title">react-5k benchmark results</title>
 <desc id="description">Startup · no cache (ms); Startup · with cache (ms); HMR (ms); Build · no cache (ms); Build · with cache (ms); Output size (kB); Build peak memory · no cache (MiB); Build peak memory · with cache (MiB); Gzipped size (kB); Dev steady memory · no cache (MiB); Dev steady memory · with cache (MiB); Dev peak memory · no cache (MiB); Dev peak memory · with cache (MiB). Each chart shows one metric on its own linear scale from zero to its maximum. Lower is better. Colors indicate rank within each chart, progressing from teal through blue to violet as rank increases. Equal displayed values share a rank. Bar lengths are comparable within a chart; compare numeric values across charts. Tool order is consistent across charts. Versions and the same measurements are available in the README tables.</desc>
 <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" style="font-variant-numeric:tabular-nums">
-<rect width="1040" height="872" rx="12" fill="#f6f8fb"/>
+<rect width="1040" height="962" rx="12" fill="#f6f8fb"/>
 <text x="16" y="23" font-size="10" fill="#596779" font-weight="700" letter-spacing="1.5">BUILD TOOLS COMPARISON</text>
 <text x="16" y="49" font-size="24" fill="#182230" font-weight="700">react-5k</text>
-<g class="chart" data-metric="Startup (no cache)" data-table="Development metrics" data-scale="17342">
-<rect x="16" y="64" width="329.3333333333333" height="148" rx="8" fill="#ffffff" stroke="#dce3ec"/>
+<g class="chart" data-metric="Startup (no cache)" data-table="Development metrics" data-scale="10848">
+<rect x="16" y="64" width="329.3333333333333" height="166" rx="8" fill="#ffffff" stroke="#dce3ec"/>
 <text x="26" y="85" font-size="14" fill="#182230" font-weight="650">Startup · no cache (ms)</text>
 <text x="26" y="109" font-size="11.5" fill="#182230" >Rspack CLI</text>
-<rect class="bar" data-rank="3" x="96" y="100" width="17.289" height="10" rx="2" fill="#4390c9"/>
-<text x="117.28862491831008" y="109" font-size="10" fill="#182230" >1,567</text>
+<rect class="bar" data-rank="2" x="96" y="100" width="16.544" height="10" rx="2" fill="#2c9faa"/>
+<text x="116.54412487708947" y="109" font-size="10" fill="#182230" >938</text>
 <text x="26" y="127" font-size="11.5" fill="#182230" >Rsbuild</text>
-<rect class="bar" data-rank="1" x="96" y="118" width="15.700" height="10" rx="2" fill="#219e91"/>
-<text x="115.69988082881636" y="127" font-size="10" fill="#182230" >1,423</text>
+<rect class="bar" data-rank="1" x="96" y="118" width="16.280" height="10" rx="2" fill="#219e91"/>
+<text x="116.27955998033431" y="127" font-size="10" fill="#182230" >923</text>
 <text x="26" y="145" font-size="11.5" fill="#182230" >Vite</text>
-<rect class="bar" data-rank="5" x="96" y="136" width="61.398" height="10" rx="2" fill="#856ac3"/>
-<text x="161.3983392918925" y="145" font-size="10" fill="#182230" >5,565</text>
+<rect class="bar" data-rank="6" x="96" y="136" width="76.495" height="10" rx="2" fill="#8c69bf"/>
+<text x="176.49453048180925" y="145" font-size="10" fill="#182230" >4,337</text>
 <text x="26" y="163" font-size="11.5" fill="#182230" >webpack</text>
-<rect class="bar" data-rank="6" x="96" y="154" width="191.333" height="10" rx="2" fill="#ad63ad"/>
-<text x="291.3333333333333" y="163" font-size="10" fill="#182230" >17,342</text>
+<rect class="bar" data-rank="7" x="96" y="154" width="191.333" height="10" rx="2" fill="#ad63ad"/>
+<text x="291.3333333333333" y="163" font-size="10" fill="#182230" >10,848</text>
 <text x="26" y="181" font-size="11.5" fill="#182230" >Farm</text>
-<rect class="bar" data-rank="4" x="96" y="172" width="22.783" height="10" rx="2" fill="#617cd0"/>
-<text x="122.78303156114251" y="181" font-size="10" fill="#182230" >2,065</text>
+<rect class="bar" data-rank="4" x="96" y="172" width="23.088" height="10" rx="2" fill="#4f86d5"/>
+<text x="123.08769665683383" y="181" font-size="10" fill="#182230" >1,309</text>
 <text x="26" y="199" font-size="11.5" fill="#182230" >Parcel</text>
-<rect class="bar" data-rank="2" x="96" y="190" width="16.064" height="10" rx="2" fill="#2f9faf"/>
-<text x="116.063968015992" y="199" font-size="10" fill="#182230" >1,456</text>
+<rect class="bar" data-rank="3" x="96" y="190" width="22.400" height="10" rx="2" fill="#3c97c1"/>
+<text x="122.3998279252704" y="199" font-size="10" fill="#182230" >1,270</text>
+<text x="26" y="217" font-size="11.5" fill="#182230" >Utoo</text>
+<rect class="bar" data-rank="5" x="96" y="208" width="41.096" height="10" rx="2" fill="#6c75cc"/>
+<text x="141.09574729596852" y="217" font-size="10" fill="#182230" >2,330</text>
 </g>
-<g class="chart" data-metric="Startup (with cache)" data-table="Development metrics" data-scale="11673">
-<rect x="355.3333333333333" y="64" width="329.3333333333333" height="148" rx="8" fill="#ffffff" stroke="#dce3ec"/>
+<g class="chart" data-metric="Startup (with cache)" data-table="Development metrics" data-scale="7220">
+<rect x="355.3333333333333" y="64" width="329.3333333333333" height="166" rx="8" fill="#ffffff" stroke="#dce3ec"/>
 <text x="365.3333333333333" y="85" font-size="14" fill="#182230" font-weight="650">Startup · with cache (ms)</text>
 <text x="365.3333333333333" y="109" font-size="11.5" fill="#182230" >Rspack CLI</text>
-<rect class="bar" data-rank="1" x="435.3333333333333" y="100" width="16.030" height="10" rx="2" fill="#219e91"/>
-<text x="455.3638310631371" y="109" font-size="10" fill="#182230" >978</text>
+<rect class="bar" data-rank="3" x="435.3333333333333" y="100" width="18.709" height="10" rx="2" fill="#3c97c1"/>
+<text x="458.0426592797784" y="109" font-size="10" fill="#182230" >706</text>
 <text x="365.3333333333333" y="127" font-size="11.5" fill="#182230" >Rsbuild</text>
-<rect class="bar" data-rank="2" x="435.3333333333333" y="118" width="18.965" height="10" rx="2" fill="#2f9faf"/>
-<text x="458.29783831634256" y="127" font-size="10" fill="#182230" >1,157</text>
+<rect class="bar" data-rank="2" x="435.3333333333333" y="118" width="16.430" height="10" rx="2" fill="#2c9faa"/>
+<text x="455.7636195752539" y="127" font-size="10" fill="#182230" >620</text>
 <text x="365.3333333333333" y="145" font-size="11.5" fill="#182230" >Vite</text>
-<rect class="bar" data-rank="5" x="435.3333333333333" y="136" width="69.236" height="10" rx="2" fill="#856ac3"/>
-<text x="508.5693480681915" y="145" font-size="10" fill="#182230" >4,224</text>
+<rect class="bar" data-rank="6" x="435.3333333333333" y="136" width="87.690" height="10" rx="2" fill="#8c69bf"/>
+<text x="527.0233610341643" y="145" font-size="10" fill="#182230" >3,309</text>
 <text x="365.3333333333333" y="163" font-size="11.5" fill="#182230" >webpack</text>
-<rect class="bar" data-rank="6" x="435.3333333333333" y="154" width="191.333" height="10" rx="2" fill="#ad63ad"/>
-<text x="630.6666666666666" y="163" font-size="10" fill="#182230" >11,673</text>
+<rect class="bar" data-rank="7" x="435.3333333333333" y="154" width="191.333" height="10" rx="2" fill="#ad63ad"/>
+<text x="630.6666666666666" y="163" font-size="10" fill="#182230" >7,220</text>
 <text x="365.3333333333333" y="181" font-size="11.5" fill="#182230" >Farm</text>
-<rect class="bar" data-rank="4" x="435.3333333333333" y="172" width="21.587" height="10" rx="2" fill="#617cd0"/>
-<text x="460.92041463205686" y="181" font-size="10" fill="#182230" >1,317</text>
+<rect class="bar" data-rank="1" x="435.3333333333333" y="172" width="16.404" height="10" rx="2" fill="#219e91"/>
+<text x="455.7371191135734" y="181" font-size="10" fill="#182230" >619</text>
 <text x="365.3333333333333" y="199" font-size="11.5" fill="#182230" >Parcel</text>
-<rect class="bar" data-rank="3" x="435.3333333333333" y="190" width="20.702" height="10" rx="2" fill="#4390c9"/>
-<text x="460.0352951255033" y="199" font-size="10" fill="#182230" >1,263</text>
+<rect class="bar" data-rank="5" x="435.3333333333333" y="190" width="49.105" height="10" rx="2" fill="#6c75cc"/>
+<text x="488.4386888273315" y="199" font-size="10" fill="#182230" >1,853</text>
+<text x="365.3333333333333" y="217" font-size="11.5" fill="#182230" >Utoo</text>
+<rect class="bar" data-rank="4" x="435.3333333333333" y="208" width="27.189" height="10" rx="2" fill="#4f86d5"/>
+<text x="466.5228070175438" y="217" font-size="10" fill="#182230" >1,026</text>
 </g>
-<g class="chart" data-metric="HMR" data-table="Development metrics" data-scale="1495">
-<rect x="694.6666666666666" y="64" width="329.3333333333333" height="148" rx="8" fill="#ffffff" stroke="#dce3ec"/>
+<g class="chart" data-metric="HMR" data-table="Development metrics" data-scale="1084">
+<rect x="694.6666666666666" y="64" width="329.3333333333333" height="166" rx="8" fill="#ffffff" stroke="#dce3ec"/>
 <text x="704.6666666666666" y="85" font-size="14" fill="#182230" font-weight="650">HMR (ms)</text>
 <text x="704.6666666666666" y="109" font-size="11.5" fill="#182230" >Rspack CLI</text>
-<rect class="bar" data-rank="2" x="774.6666666666666" y="100" width="11.134" height="10" rx="2" fill="#2f9faf"/>
-<text x="789.8011148272018" y="109" font-size="10" fill="#182230" >87</text>
+<rect class="bar" data-rank="2" x="774.6666666666666" y="100" width="12.532" height="10" rx="2" fill="#2c9faa"/>
+<text x="791.1986469864698" y="109" font-size="10" fill="#182230" >71</text>
 <text x="704.6666666666666" y="127" font-size="11.5" fill="#182230" >Rsbuild</text>
-<rect class="bar" data-rank="1" x="774.6666666666666" y="118" width="8.447" height="10" rx="2" fill="#219e91"/>
-<text x="787.1134894091415" y="127" font-size="10" fill="#182230" >66</text>
+<rect class="bar" data-rank="1" x="774.6666666666666" y="118" width="11.649" height="10" rx="2" fill="#219e91"/>
+<text x="790.3161131611316" y="127" font-size="10" fill="#182230" >66</text>
 <text x="704.6666666666666" y="145" font-size="11.5" fill="#182230" >Vite</text>
-<rect class="bar" data-rank="5" x="774.6666666666666" y="136" width="18.557" height="10" rx="2" fill="#856ac3"/>
-<text x="797.2240802675585" y="145" font-size="10" fill="#182230" >145</text>
+<rect class="bar" data-rank="5" x="774.6666666666666" y="136" width="24.711" height="10" rx="2" fill="#6c75cc"/>
+<text x="803.3776137761378" y="145" font-size="10" fill="#182230" >140</text>
 <text x="704.6666666666666" y="163" font-size="11.5" fill="#182230" >webpack</text>
-<rect class="bar" data-rank="6" x="774.6666666666666" y="154" width="191.333" height="10" rx="2" fill="#ad63ad"/>
-<text x="970" y="163" font-size="10" fill="#182230" >1,495</text>
+<rect class="bar" data-rank="7" x="774.6666666666666" y="154" width="191.333" height="10" rx="2" fill="#ad63ad"/>
+<text x="970" y="163" font-size="10" fill="#182230" >1,084</text>
 <text x="704.6666666666666" y="181" font-size="11.5" fill="#182230" >Farm</text>
-<rect class="bar" data-rank="3" x="774.6666666666666" y="172" width="13.950" height="10" rx="2" fill="#4390c9"/>
-<text x="792.6167224080267" y="181" font-size="10" fill="#182230" >109</text>
+<rect class="bar" data-rank="4" x="774.6666666666666" y="172" width="21.004" height="10" rx="2" fill="#4f86d5"/>
+<text x="799.670971709717" y="181" font-size="10" fill="#182230" >119</text>
 <text x="704.6666666666666" y="199" font-size="11.5" fill="#182230" >Parcel</text>
-<rect class="bar" data-rank="4" x="774.6666666666666" y="190" width="17.534" height="10" rx="2" fill="#617cd0"/>
-<text x="796.2002229654403" y="199" font-size="10" fill="#182230" >137</text>
+<rect class="bar" data-rank="6" x="774.6666666666666" y="190" width="34.066" height="10" rx="2" fill="#8c69bf"/>
+<text x="812.7324723247232" y="199" font-size="10" fill="#182230" >193</text>
+<text x="704.6666666666666" y="217" font-size="11.5" fill="#182230" >Utoo</text>
+<rect class="bar" data-rank="3" x="774.6666666666666" y="208" width="15.180" height="10" rx="2" fill="#3c97c1"/>
+<text x="793.8462484624846" y="217" font-size="10" fill="#182230" >86</text>
 </g>
-<g class="chart" data-metric="Build (no cache)" data-table="Build metrics" data-scale="13891">
-<rect x="16" y="222" width="329.3333333333333" height="148" rx="8" fill="#ffffff" stroke="#dce3ec"/>
-<text x="26" y="243" font-size="14" fill="#182230" font-weight="650">Build · no cache (ms)</text>
-<text x="26" y="267" font-size="11.5" fill="#182230" >Rspack CLI</text>
-<rect class="bar" data-rank="3" x="96" y="258" width="25.509" height="10" rx="2" fill="#4390c9"/>
-<text x="125.50927459026228" y="267" font-size="10" fill="#182230" >1,852</text>
-<text x="26" y="285" font-size="11.5" fill="#182230" >Rsbuild</text>
-<rect class="bar" data-rank="4" x="96" y="276" width="33.898" height="10" rx="2" fill="#617cd0"/>
-<text x="133.89758356729777" y="285" font-size="10" fill="#182230" >2,461</text>
-<text x="26" y="303" font-size="11.5" fill="#182230" >Vite</text>
-<rect class="bar" data-rank="2" x="96" y="294" width="18.650" height="10" rx="2" fill="#2f9faf"/>
-<text x="118.64986921987858" y="303" font-size="10" fill="#182230" >1,354</text>
-<text x="26" y="321" font-size="11.5" fill="#182230" >webpack</text>
-<rect class="bar" data-rank="6" x="96" y="312" width="191.333" height="10" rx="2" fill="#ad63ad"/>
-<text x="291.3333333333333" y="321" font-size="10" fill="#182230" >13,891</text>
-<text x="26" y="339" font-size="11.5" fill="#182230" >Farm</text>
-<rect class="bar" data-rank="5" x="96" y="330" width="102.726" height="10" rx="2" fill="#856ac3"/>
-<text x="202.72579367936072" y="339" font-size="10" fill="#182230" >7,458</text>
-<text x="26" y="357" font-size="11.5" fill="#182230" >Parcel</text>
-<rect class="bar" data-rank="1" x="96" y="348" width="17.396" height="10" rx="2" fill="#219e91"/>
-<text x="117.39644374055143" y="357" font-size="10" fill="#182230" >1,263</text>
+<g class="chart" data-metric="Build (no cache)" data-table="Build metrics" data-scale="10569">
+<rect x="16" y="240" width="329.3333333333333" height="166" rx="8" fill="#ffffff" stroke="#dce3ec"/>
+<text x="26" y="261" font-size="14" fill="#182230" font-weight="650">Build · no cache (ms)</text>
+<text x="26" y="285" font-size="11.5" fill="#182230" >Rspack CLI</text>
+<rect class="bar" data-rank="3" x="96" y="276" width="21.127" height="10" rx="2" fill="#3c97c1"/>
+<text x="121.1265020342511" y="285" font-size="10" fill="#182230" >1,167</text>
+<text x="26" y="303" font-size="11.5" fill="#182230" >Rsbuild</text>
+<rect class="bar" data-rank="4" x="96" y="294" width="24.439" height="10" rx="2" fill="#4f86d5"/>
+<text x="124.43939824013624" y="303" font-size="10" fill="#182230" >1,350</text>
+<text x="26" y="321" font-size="11.5" fill="#182230" >Vite</text>
+<rect class="bar" data-rank="2" x="96" y="312" width="20.420" height="10" rx="2" fill="#2c9faa"/>
+<text x="120.4204749739805" y="321" font-size="10" fill="#182230" >1,128</text>
+<text x="26" y="339" font-size="11.5" fill="#182230" >webpack</text>
+<rect class="bar" data-rank="7" x="96" y="330" width="191.333" height="10" rx="2" fill="#ad63ad"/>
+<text x="291.3333333333333" y="339" font-size="10" fill="#182230" >10,569</text>
+<text x="26" y="357" font-size="11.5" fill="#182230" >Farm</text>
+<rect class="bar" data-rank="5" x="96" y="348" width="96.002" height="10" rx="2" fill="#6c75cc"/>
+<text x="196.0015769388463" y="357" font-size="10" fill="#182230" >5,303</text>
+<text x="26" y="375" font-size="11.5" fill="#182230" >Parcel</text>
+<rect class="bar" data-rank="1" x="96" y="366" width="13.958" height="10" rx="2" fill="#219e91"/>
+<text x="113.95761188381114" y="375" font-size="10" fill="#182230" >771</text>
+<text x="26" y="393" font-size="11.5" fill="#182230" >Utoo</text>
+<rect class="bar" data-rank="6" x="96" y="384" width="133.566" height="10" rx="2" fill="#8c69bf"/>
+<text x="233.56583719683348" y="393" font-size="10" fill="#182230" >7,378</text>
 </g>
-<g class="chart" data-metric="Build (with cache)" data-table="Build metrics" data-scale="5320">
-<rect x="355.3333333333333" y="222" width="329.3333333333333" height="148" rx="8" fill="#ffffff" stroke="#dce3ec"/>
-<text x="365.3333333333333" y="243" font-size="14" fill="#182230" font-weight="650">Build · with cache (ms)</text>
-<text x="365.3333333333333" y="267" font-size="11.5" fill="#182230" >Rspack CLI</text>
-<rect class="bar" data-rank="2" x="435.3333333333333" y="258" width="35.174" height="10" rx="2" fill="#2f9faf"/>
-<text x="474.5070175438596" y="267" font-size="10" fill="#182230" >978</text>
-<text x="365.3333333333333" y="285" font-size="11.5" fill="#182230" >Rsbuild</text>
-<rect class="bar" data-rank="3" x="435.3333333333333" y="276" width="35.533" height="10" rx="2" fill="#4390c9"/>
-<text x="474.8666666666667" y="285" font-size="10" fill="#182230" >988</text>
-<text x="365.3333333333333" y="303" font-size="11.5" fill="#182230" >Vite</text>
-<rect class="bar" data-rank="4" x="435.3333333333333" y="294" width="49.056" height="10" rx="2" fill="#617cd0"/>
-<text x="488.3894736842105" y="303" font-size="10" fill="#182230" >1,364</text>
-<text x="365.3333333333333" y="321" font-size="11.5" fill="#182230" >webpack</text>
-<rect class="bar" data-rank="6" x="435.3333333333333" y="312" width="191.333" height="10" rx="2" fill="#ad63ad"/>
-<text x="630.6666666666666" y="321" font-size="10" fill="#182230" >5,320</text>
-<text x="365.3333333333333" y="339" font-size="11.5" fill="#182230" >Farm</text>
-<rect class="bar" data-rank="5" x="435.3333333333333" y="330" width="108.326" height="10" rx="2" fill="#856ac3"/>
-<text x="547.659649122807" y="339" font-size="10" fill="#182230" >3,012</text>
-<text x="365.3333333333333" y="357" font-size="11.5" fill="#182230" >Parcel</text>
-<rect class="bar" data-rank="1" x="435.3333333333333" y="348" width="35.030" height="10" rx="2" fill="#219e91"/>
-<text x="474.36315789473684" y="357" font-size="10" fill="#182230" >974</text>
+<g class="chart" data-metric="Build (with cache)" data-table="Build metrics" data-scale="3373">
+<rect x="355.3333333333333" y="240" width="329.3333333333333" height="166" rx="8" fill="#ffffff" stroke="#dce3ec"/>
+<text x="365.3333333333333" y="261" font-size="14" fill="#182230" font-weight="650">Build · with cache (ms)</text>
+<text x="365.3333333333333" y="285" font-size="11.5" fill="#182230" >Rspack CLI</text>
+<rect class="bar" data-rank="1" x="435.3333333333333" y="276" width="31.482" height="10" rx="2" fill="#219e91"/>
+<text x="470.81569325032115" y="285" font-size="10" fill="#182230" >555</text>
+<text x="365.3333333333333" y="303" font-size="11.5" fill="#182230" >Rsbuild</text>
+<rect class="bar" data-rank="4" x="435.3333333333333" y="294" width="39.424" height="10" rx="2" fill="#4f86d5"/>
+<text x="478.75718944559736" y="303" font-size="10" fill="#182230" >695</text>
+<text x="365.3333333333333" y="321" font-size="11.5" fill="#182230" >Vite</text>
+<rect class="bar" data-rank="5" x="435.3333333333333" y="312" width="51.450" height="10" rx="2" fill="#6c75cc"/>
+<text x="490.7828836841585" y="321" font-size="10" fill="#182230" >907</text>
+<text x="365.3333333333333" y="339" font-size="11.5" fill="#182230" >webpack</text>
+<rect class="bar" data-rank="7" x="435.3333333333333" y="330" width="191.333" height="10" rx="2" fill="#ad63ad"/>
+<text x="630.6666666666666" y="339" font-size="10" fill="#182230" >3,373</text>
+<text x="365.3333333333333" y="357" font-size="11.5" fill="#182230" >Farm</text>
+<rect class="bar" data-rank="6" x="435.3333333333333" y="348" width="115.889" height="10" rx="2" fill="#8c69bf"/>
+<text x="555.2224528115426" y="357" font-size="10" fill="#182230" >2,043</text>
+<text x="365.3333333333333" y="375" font-size="11.5" fill="#182230" >Parcel</text>
+<rect class="bar" data-rank="2" x="435.3333333333333" y="366" width="34.489" height="10" rx="2" fill="#2c9faa"/>
+<text x="473.8221168099614" y="375" font-size="10" fill="#182230" >608</text>
+<text x="365.3333333333333" y="393" font-size="11.5" fill="#182230" >Utoo</text>
+<rect class="bar" data-rank="3" x="435.3333333333333" y="384" width="39.140" height="10" rx="2" fill="#3c97c1"/>
+<text x="478.47356458148033" y="393" font-size="10" fill="#182230" >690</text>
 </g>
 <g class="chart" data-metric="Output size" data-table="Build metrics" data-scale="3560.4">
-<rect x="694.6666666666666" y="222" width="329.3333333333333" height="148" rx="8" fill="#ffffff" stroke="#dce3ec"/>
-<text x="704.6666666666666" y="243" font-size="14" fill="#182230" font-weight="650">Output size (kB)</text>
-<text x="704.6666666666666" y="267" font-size="11.5" fill="#182230" >Rspack CLI</text>
-<rect class="bar" data-rank="3" x="774.6666666666666" y="258" width="141.985" height="10" rx="2" fill="#4390c9"/>
-<text x="920.6512189641612" y="267" font-size="10" fill="#182230" >2,642.1</text>
-<text x="704.6666666666666" y="285" font-size="11.5" fill="#182230" >Rsbuild</text>
-<rect class="bar" data-rank="2" x="774.6666666666666" y="276" width="138.889" height="10" rx="2" fill="#2f9faf"/>
-<text x="917.5558364228738" y="285" font-size="10" fill="#182230" >2,584.5</text>
-<text x="704.6666666666666" y="303" font-size="11.5" fill="#182230" >Vite</text>
-<rect class="bar" data-rank="1" x="774.6666666666666" y="294" width="133.827" height="10" rx="2" fill="#219e91"/>
-<text x="912.4935962251432" y="303" font-size="10" fill="#182230" >2,490.3</text>
-<text x="704.6666666666666" y="321" font-size="11.5" fill="#182230" >webpack</text>
-<rect class="bar" data-rank="4" x="774.6666666666666" y="312" width="145.730" height="10" rx="2" fill="#617cd0"/>
-<text x="924.3968467962401" y="321" font-size="10" fill="#182230" >2,711.8</text>
-<text x="704.6666666666666" y="339" font-size="11.5" fill="#182230" >Farm</text>
-<rect class="bar" data-rank="5" x="774.6666666666666" y="330" width="185.949" height="10" rx="2" fill="#856ac3"/>
-<text x="964.6153241208852" y="339" font-size="10" fill="#182230" >3,460.2</text>
-<text x="704.6666666666666" y="357" font-size="11.5" fill="#182230" >Parcel</text>
-<rect class="bar" data-rank="6" x="774.6666666666666" y="348" width="191.333" height="10" rx="2" fill="#ad63ad"/>
-<text x="970" y="357" font-size="10" fill="#182230" >3,560.4</text>
+<rect x="694.6666666666666" y="240" width="329.3333333333333" height="166" rx="8" fill="#ffffff" stroke="#dce3ec"/>
+<text x="704.6666666666666" y="261" font-size="14" fill="#182230" font-weight="650">Output size (kB)</text>
+<text x="704.6666666666666" y="285" font-size="11.5" fill="#182230" >Rspack CLI</text>
+<rect class="bar" data-rank="4" x="774.6666666666666" y="276" width="141.985" height="10" rx="2" fill="#4f86d5"/>
+<text x="920.6512189641612" y="285" font-size="10" fill="#182230" >2,642.1</text>
+<text x="704.6666666666666" y="303" font-size="11.5" fill="#182230" >Rsbuild</text>
+<rect class="bar" data-rank="3" x="774.6666666666666" y="294" width="138.895" height="10" rx="2" fill="#3c97c1"/>
+<text x="917.5612103508968" y="303" font-size="10" fill="#182230" >2,584.6</text>
+<text x="704.6666666666666" y="321" font-size="11.5" fill="#182230" >Vite</text>
+<rect class="bar" data-rank="1" x="774.6666666666666" y="312" width="133.827" height="10" rx="2" fill="#219e91"/>
+<text x="912.4935962251432" y="321" font-size="10" fill="#182230" >2,490.3</text>
+<text x="704.6666666666666" y="339" font-size="11.5" fill="#182230" >webpack</text>
+<rect class="bar" data-rank="5" x="774.6666666666666" y="330" width="145.730" height="10" rx="2" fill="#6c75cc"/>
+<text x="924.3968467962401" y="339" font-size="10" fill="#182230" >2,711.8</text>
+<text x="704.6666666666666" y="357" font-size="11.5" fill="#182230" >Farm</text>
+<rect class="bar" data-rank="6" x="774.6666666666666" y="348" width="185.949" height="10" rx="2" fill="#8c69bf"/>
+<text x="964.6153241208852" y="357" font-size="10" fill="#182230" >3,460.2</text>
+<text x="704.6666666666666" y="375" font-size="11.5" fill="#182230" >Parcel</text>
+<rect class="bar" data-rank="7" x="774.6666666666666" y="366" width="191.333" height="10" rx="2" fill="#ad63ad"/>
+<text x="970" y="375" font-size="10" fill="#182230" >3,560.4</text>
+<text x="704.6666666666666" y="393" font-size="11.5" fill="#182230" >Utoo</text>
+<rect class="bar" data-rank="2" x="774.6666666666666" y="384" width="137.078" height="10" rx="2" fill="#2c9faa"/>
+<text x="915.7448226790997" y="393" font-size="10" fill="#182230" >2,550.8</text>
 </g>
-<g class="chart" data-metric="Peak (no cache)" data-table="Build memory (MiB)" data-scale="1166.2">
-<rect x="16" y="380" width="329.3333333333333" height="148" rx="8" fill="#ffffff" stroke="#dce3ec"/>
-<text x="26" y="401" font-size="14" fill="#182230" font-weight="650">Build peak memory · no cache (MiB)</text>
-<text x="26" y="425" font-size="11.5" fill="#182230" >Rspack CLI</text>
-<rect class="bar" data-rank="2" x="96" y="416" width="52.370" height="10" rx="2" fill="#2f9faf"/>
-<text x="152.36974789915965" y="425" font-size="10" fill="#182230" >319.2</text>
-<text x="26" y="443" font-size="11.5" fill="#182230" >Rsbuild</text>
-<rect class="bar" data-rank="3" x="96" y="434" width="54.060" height="10" rx="2" fill="#4390c9"/>
-<text x="154.0596238495398" y="443" font-size="10" fill="#182230" >329.5</text>
-<text x="26" y="461" font-size="11.5" fill="#182230" >Vite</text>
-<rect class="bar" data-rank="4" x="96" y="452" width="70.171" height="10" rx="2" fill="#617cd0"/>
-<text x="170.1708683473389" y="461" font-size="10" fill="#182230" >427.7</text>
-<text x="26" y="479" font-size="11.5" fill="#182230" >webpack</text>
-<rect class="bar" data-rank="6" x="96" y="470" width="191.333" height="10" rx="2" fill="#ad63ad"/>
-<text x="291.3333333333333" y="479" font-size="10" fill="#182230" >1,166.2</text>
-<text x="26" y="497" font-size="11.5" fill="#182230" >Farm</text>
-<rect class="bar" data-rank="5" x="96" y="488" width="71.385" height="10" rx="2" fill="#856ac3"/>
-<text x="171.38495398159262" y="497" font-size="10" fill="#182230" >435.1</text>
-<text x="26" y="515" font-size="11.5" fill="#182230" >Parcel</text>
-<rect class="bar" data-rank="1" x="96" y="506" width="26.283" height="10" rx="2" fill="#219e91"/>
-<text x="126.28331332533013" y="515" font-size="10" fill="#182230" >160.2</text>
+<g class="chart" data-metric="Peak (no cache)" data-table="Build memory (MiB)" data-scale="1144">
+<rect x="16" y="416" width="329.3333333333333" height="166" rx="8" fill="#ffffff" stroke="#dce3ec"/>
+<text x="26" y="437" font-size="14" fill="#182230" font-weight="650">Build peak memory · no cache (MiB)</text>
+<text x="26" y="461" font-size="11.5" fill="#182230" >Rspack CLI</text>
+<rect class="bar" data-rank="2" x="96" y="452" width="52.934" height="10" rx="2" fill="#2c9faa"/>
+<text x="152.93444055944056" y="461" font-size="10" fill="#182230" >316.5</text>
+<text x="26" y="479" font-size="11.5" fill="#182230" >Rsbuild</text>
+<rect class="bar" data-rank="3" x="96" y="470" width="53.068" height="10" rx="2" fill="#3c97c1"/>
+<text x="153.0682400932401" y="479" font-size="10" fill="#182230" >317.3</text>
+<text x="26" y="497" font-size="11.5" fill="#182230" >Vite</text>
+<rect class="bar" data-rank="4" x="96" y="488" width="71.666" height="10" rx="2" fill="#4f86d5"/>
+<text x="171.6663752913753" y="497" font-size="10" fill="#182230" >428.5</text>
+<text x="26" y="515" font-size="11.5" fill="#182230" >webpack</text>
+<rect class="bar" data-rank="7" x="96" y="506" width="191.333" height="10" rx="2" fill="#ad63ad"/>
+<text x="291.3333333333333" y="515" font-size="10" fill="#182230" >1,144.0</text>
+<text x="26" y="533" font-size="11.5" fill="#182230" >Farm</text>
+<rect class="bar" data-rank="5" x="96" y="524" width="71.783" height="10" rx="2" fill="#6c75cc"/>
+<text x="171.78344988344986" y="533" font-size="10" fill="#182230" >429.2</text>
+<text x="26" y="551" font-size="11.5" fill="#182230" >Parcel</text>
+<rect class="bar" data-rank="1" x="96" y="542" width="26.660" height="10" rx="2" fill="#219e91"/>
+<text x="126.65955710955711" y="551" font-size="10" fill="#182230" >159.4</text>
+<text x="26" y="569" font-size="11.5" fill="#182230" >Utoo</text>
+<rect class="bar" data-rank="6" x="96" y="560" width="127.344" height="10" rx="2" fill="#8c69bf"/>
+<text x="227.34370629370625" y="569" font-size="10" fill="#182230" >761.4</text>
 </g>
-<g class="chart" data-metric="Peak (with cache)" data-table="Build memory (MiB)" data-scale="809">
-<rect x="355.3333333333333" y="380" width="329.3333333333333" height="148" rx="8" fill="#ffffff" stroke="#dce3ec"/>
-<text x="365.3333333333333" y="401" font-size="14" fill="#182230" font-weight="650">Build peak memory · with cache (MiB)</text>
-<text x="365.3333333333333" y="425" font-size="11.5" fill="#182230" >Rspack CLI</text>
-<rect class="bar" data-rank="2" x="435.3333333333333" y="416" width="63.596" height="10" rx="2" fill="#2f9faf"/>
-<text x="502.92978986402966" y="425" font-size="10" fill="#182230" >268.9</text>
-<text x="365.3333333333333" y="443" font-size="11.5" fill="#182230" >Rsbuild</text>
-<rect class="bar" data-rank="3" x="435.3333333333333" y="434" width="67.759" height="10" rx="2" fill="#4390c9"/>
-<text x="507.0922950144211" y="443" font-size="10" fill="#182230" >286.5</text>
-<text x="365.3333333333333" y="461" font-size="11.5" fill="#182230" >Vite</text>
-<rect class="bar" data-rank="5" x="435.3333333333333" y="452" width="102.289" height="10" rx="2" fill="#856ac3"/>
-<text x="541.6221672847137" y="461" font-size="10" fill="#182230" >432.5</text>
-<text x="365.3333333333333" y="479" font-size="11.5" fill="#182230" >webpack</text>
-<rect class="bar" data-rank="6" x="435.3333333333333" y="470" width="191.333" height="10" rx="2" fill="#ad63ad"/>
-<text x="630.6666666666666" y="479" font-size="10" fill="#182230" >809.0</text>
-<text x="365.3333333333333" y="497" font-size="11.5" fill="#182230" >Farm</text>
-<rect class="bar" data-rank="4" x="435.3333333333333" y="488" width="89.683" height="10" rx="2" fill="#617cd0"/>
-<text x="529.0163988463123" y="497" font-size="10" fill="#182230" >379.2</text>
-<text x="365.3333333333333" y="515" font-size="11.5" fill="#182230" >Parcel</text>
-<rect class="bar" data-rank="1" x="435.3333333333333" y="506" width="37.297" height="10" rx="2" fill="#219e91"/>
-<text x="476.6303255047383" y="515" font-size="10" fill="#182230" >157.7</text>
+<g class="chart" data-metric="Peak (with cache)" data-table="Build memory (MiB)" data-scale="805.8">
+<rect x="355.3333333333333" y="416" width="329.3333333333333" height="166" rx="8" fill="#ffffff" stroke="#dce3ec"/>
+<text x="365.3333333333333" y="437" font-size="14" fill="#182230" font-weight="650">Build peak memory · with cache (MiB)</text>
+<text x="365.3333333333333" y="461" font-size="11.5" fill="#182230" >Rspack CLI</text>
+<rect class="bar" data-rank="3" x="435.3333333333333" y="452" width="63.279" height="10" rx="2" fill="#3c97c1"/>
+<text x="502.61247621411434" y="461" font-size="10" fill="#182230" >266.5</text>
+<text x="365.3333333333333" y="479" font-size="11.5" fill="#182230" >Rsbuild</text>
+<rect class="bar" data-rank="4" x="435.3333333333333" y="470" width="66.010" height="10" rx="2" fill="#4f86d5"/>
+<text x="505.34309588814426" y="479" font-size="10" fill="#182230" >278.0</text>
+<text x="365.3333333333333" y="497" font-size="11.5" fill="#182230" >Vite</text>
+<rect class="bar" data-rank="6" x="435.3333333333333" y="488" width="103.170" height="10" rx="2" fill="#8c69bf"/>
+<text x="542.5032679738562" y="497" font-size="10" fill="#182230" >434.5</text>
+<text x="365.3333333333333" y="515" font-size="11.5" fill="#182230" >webpack</text>
+<rect class="bar" data-rank="7" x="435.3333333333333" y="506" width="191.333" height="10" rx="2" fill="#ad63ad"/>
+<text x="630.6666666666666" y="515" font-size="10" fill="#182230" >805.8</text>
+<text x="365.3333333333333" y="533" font-size="11.5" fill="#182230" >Farm</text>
+<rect class="bar" data-rank="5" x="435.3333333333333" y="524" width="90.372" height="10" rx="2" fill="#6c75cc"/>
+<text x="529.7049722842723" y="533" font-size="10" fill="#182230" >380.6</text>
+<text x="365.3333333333333" y="551" font-size="11.5" fill="#182230" >Parcel</text>
+<rect class="bar" data-rank="1" x="435.3333333333333" y="542" width="37.659" height="10" rx="2" fill="#219e91"/>
+<text x="476.992140316042" y="551" font-size="10" fill="#182230" >158.6</text>
+<text x="365.3333333333333" y="569" font-size="11.5" fill="#182230" >Utoo</text>
+<rect class="bar" data-rank="2" x="435.3333333333333" y="560" width="54.114" height="10" rx="2" fill="#2c9faa"/>
+<text x="493.4470919169355" y="569" font-size="10" fill="#182230" >227.9</text>
 </g>
 <g class="chart" data-metric="Gzipped size" data-table="Build metrics" data-scale="812.3">
-<rect x="694.6666666666666" y="380" width="329.3333333333333" height="148" rx="8" fill="#ffffff" stroke="#dce3ec"/>
-<text x="704.6666666666666" y="401" font-size="14" fill="#182230" font-weight="650">Gzipped size (kB)</text>
-<text x="704.6666666666666" y="425" font-size="11.5" fill="#182230" >Rspack CLI</text>
-<rect class="bar" data-rank="2" x="774.6666666666666" y="416" width="159.794" height="10" rx="2" fill="#2f9faf"/>
-<text x="938.4605030981985" y="425" font-size="10" fill="#182230" >678.4</text>
-<text x="704.6666666666666" y="443" font-size="11.5" fill="#182230" >Rsbuild</text>
-<rect class="bar" data-rank="1" x="774.6666666666666" y="434" width="159.276" height="10" rx="2" fill="#219e91"/>
-<text x="937.9423037465632" y="443" font-size="10" fill="#182230" >676.2</text>
-<text x="704.6666666666666" y="461" font-size="11.5" fill="#182230" >Vite</text>
-<rect class="bar" data-rank="4" x="774.6666666666666" y="452" width="162.455" height="10" rx="2" fill="#617cd0"/>
-<text x="941.1221634043252" y="461" font-size="10" fill="#182230" >689.7</text>
-<text x="704.6666666666666" y="479" font-size="11.5" fill="#182230" >webpack</text>
-<rect class="bar" data-rank="3" x="774.6666666666666" y="470" width="160.760" height="10" rx="2" fill="#4390c9"/>
-<text x="939.4262382535188" y="479" font-size="10" fill="#182230" >682.5</text>
-<text x="704.6666666666666" y="497" font-size="11.5" fill="#182230" >Farm</text>
-<rect class="bar" data-rank="6" x="774.6666666666666" y="488" width="191.333" height="10" rx="2" fill="#ad63ad"/>
-<text x="970" y="497" font-size="10" fill="#182230" >812.3</text>
-<text x="704.6666666666666" y="515" font-size="11.5" fill="#182230" >Parcel</text>
-<rect class="bar" data-rank="5" x="774.6666666666666" y="506" width="186.128" height="10" rx="2" fill="#856ac3"/>
-<text x="964.7944519676638" y="515" font-size="10" fill="#182230" >790.2</text>
+<rect x="694.6666666666666" y="416" width="329.3333333333333" height="166" rx="8" fill="#ffffff" stroke="#dce3ec"/>
+<text x="704.6666666666666" y="437" font-size="14" fill="#182230" font-weight="650">Gzipped size (kB)</text>
+<text x="704.6666666666666" y="461" font-size="11.5" fill="#182230" >Rspack CLI</text>
+<rect class="bar" data-rank="2" x="774.6666666666666" y="452" width="159.794" height="10" rx="2" fill="#2c9faa"/>
+<text x="938.4605030981985" y="461" font-size="10" fill="#182230" >678.4</text>
+<text x="704.6666666666666" y="479" font-size="11.5" fill="#182230" >Rsbuild</text>
+<rect class="bar" data-rank="1" x="774.6666666666666" y="470" width="159.299" height="10" rx="2" fill="#219e91"/>
+<text x="937.9658582625466" y="479" font-size="10" fill="#182230" >676.3</text>
+<text x="704.6666666666666" y="497" font-size="11.5" fill="#182230" >Vite</text>
+<rect class="bar" data-rank="4" x="774.6666666666666" y="488" width="162.455" height="10" rx="2" fill="#4f86d5"/>
+<text x="941.1221634043252" y="497" font-size="10" fill="#182230" >689.7</text>
+<text x="704.6666666666666" y="515" font-size="11.5" fill="#182230" >webpack</text>
+<rect class="bar" data-rank="3" x="774.6666666666666" y="506" width="160.760" height="10" rx="2" fill="#3c97c1"/>
+<text x="939.4262382535188" y="515" font-size="10" fill="#182230" >682.5</text>
+<text x="704.6666666666666" y="533" font-size="11.5" fill="#182230" >Farm</text>
+<rect class="bar" data-rank="7" x="774.6666666666666" y="524" width="191.333" height="10" rx="2" fill="#ad63ad"/>
+<text x="970" y="533" font-size="10" fill="#182230" >812.3</text>
+<text x="704.6666666666666" y="551" font-size="11.5" fill="#182230" >Parcel</text>
+<rect class="bar" data-rank="6" x="774.6666666666666" y="542" width="186.128" height="10" rx="2" fill="#8c69bf"/>
+<text x="964.7944519676638" y="551" font-size="10" fill="#182230" >790.2</text>
+<text x="704.6666666666666" y="569" font-size="11.5" fill="#182230" >Utoo</text>
+<rect class="bar" data-rank="5" x="774.6666666666666" y="560" width="164.929" height="10" rx="2" fill="#6c75cc"/>
+<text x="943.5953875825844" y="569" font-size="10" fill="#182230" >700.2</text>
 </g>
-<g class="chart" data-metric="Steady (no cache)" data-table="Dev memory (MiB)" data-scale="1629.2">
-<rect x="16" y="538" width="329.3333333333333" height="148" rx="8" fill="#ffffff" stroke="#dce3ec"/>
-<text x="26" y="559" font-size="14" fill="#182230" font-weight="650">Dev steady memory · no cache (MiB)</text>
-<text x="26" y="583" font-size="11.5" fill="#182230" >Rspack CLI</text>
-<rect class="bar" data-rank="4" x="96" y="574" width="21.233" height="10" rx="2" fill="#617cd0"/>
-<text x="121.23316146984205" y="583" font-size="10" fill="#182230" >180.8</text>
-<text x="26" y="601" font-size="11.5" fill="#182230" >Rsbuild</text>
-<rect class="bar" data-rank="3" x="96" y="592" width="19.472" height="10" rx="2" fill="#4390c9"/>
-<text x="119.47156068418037" y="601" font-size="10" fill="#182230" >165.8</text>
-<text x="26" y="619" font-size="11.5" fill="#182230" >Vite</text>
-<rect class="bar" data-rank="2" x="96" y="610" width="12.648" height="10" rx="2" fill="#2f9faf"/>
-<text x="112.64829364105083" y="619" font-size="10" fill="#182230" >107.7</text>
-<text x="26" y="637" font-size="11.5" fill="#182230" >webpack</text>
-<rect class="bar" data-rank="6" x="96" y="628" width="191.333" height="10" rx="2" fill="#ad63ad"/>
-<text x="291.3333333333333" y="637" font-size="10" fill="#182230" >1,629.2</text>
-<text x="26" y="655" font-size="11.5" fill="#182230" >Farm</text>
-<rect class="bar" data-rank="5" x="96" y="646" width="26.823" height="10" rx="2" fill="#856ac3"/>
-<text x="126.82330796300843" y="655" font-size="10" fill="#182230" >228.4</text>
-<text x="26" y="673" font-size="11.5" fill="#182230" >Parcel</text>
-<rect class="bar" data-rank="1" x="96" y="664" width="12.496" height="10" rx="2" fill="#219e91"/>
-<text x="112.49562157296015" y="673" font-size="10" fill="#182230" >106.4</text>
+<g class="chart" data-metric="Steady (no cache)" data-table="Dev memory (MiB)" data-scale="1031.9">
+<rect x="16" y="592" width="329.3333333333333" height="166" rx="8" fill="#ffffff" stroke="#dce3ec"/>
+<text x="26" y="613" font-size="14" fill="#182230" font-weight="650">Dev steady memory · no cache (MiB)</text>
+<text x="26" y="637" font-size="11.5" fill="#182230" >Rspack CLI</text>
+<rect class="bar" data-rank="5" x="96" y="628" width="33.765" height="10" rx="2" fill="#6c75cc"/>
+<text x="133.76470588235293" y="637" font-size="10" fill="#182230" >182.1</text>
+<text x="26" y="655" font-size="11.5" fill="#182230" >Rsbuild</text>
+<rect class="bar" data-rank="4" x="96" y="646" width="30.297" height="10" rx="2" fill="#4f86d5"/>
+<text x="130.29738023710308" y="655" font-size="10" fill="#182230" >163.4</text>
+<text x="26" y="673" font-size="11.5" fill="#182230" >Vite</text>
+<rect class="bar" data-rank="2" x="96" y="664" width="19.117" height="10" rx="2" fill="#2c9faa"/>
+<text x="119.11664566980004" y="673" font-size="10" fill="#182230" >103.1</text>
+<text x="26" y="691" font-size="11.5" fill="#182230" >webpack</text>
+<rect class="bar" data-rank="7" x="96" y="682" width="191.333" height="10" rx="2" fill="#ad63ad"/>
+<text x="291.3333333333333" y="691" font-size="10" fill="#182230" >1,031.9</text>
+<text x="26" y="709" font-size="11.5" fill="#182230" >Farm</text>
+<rect class="bar" data-rank="6" x="96" y="700" width="43.054" height="10" rx="2" fill="#8c69bf"/>
+<text x="143.0541719158833" y="709" font-size="10" fill="#182230" >232.2</text>
+<text x="26" y="727" font-size="11.5" fill="#182230" >Parcel</text>
+<rect class="bar" data-rank="3" x="96" y="718" width="19.840" height="10" rx="2" fill="#3c97c1"/>
+<text x="119.83977775624253" y="727" font-size="10" fill="#182230" >107.0</text>
+<text x="26" y="745" font-size="11.5" fill="#182230" >Utoo</text>
+<rect class="bar" data-rank="1" x="96" y="736" width="17.281" height="10" rx="2" fill="#219e91"/>
+<text x="117.28100268113835" y="745" font-size="10" fill="#182230" >93.2</text>
 </g>
-<g class="chart" data-metric="Steady (with cache)" data-table="Dev memory (MiB)" data-scale="1469.1">
-<rect x="355.3333333333333" y="538" width="329.3333333333333" height="148" rx="8" fill="#ffffff" stroke="#dce3ec"/>
-<text x="365.3333333333333" y="559" font-size="14" fill="#182230" font-weight="650">Dev steady memory · with cache (MiB)</text>
-<text x="365.3333333333333" y="583" font-size="11.5" fill="#182230" >Rspack CLI</text>
-<rect class="bar" data-rank="4" x="435.3333333333333" y="574" width="23.378" height="10" rx="2" fill="#617cd0"/>
-<text x="462.71113833866536" y="583" font-size="10" fill="#182230" >179.5</text>
-<text x="365.3333333333333" y="601" font-size="11.5" fill="#182230" >Rsbuild</text>
-<rect class="bar" data-rank="3" x="435.3333333333333" y="592" width="20.747" height="10" rx="2" fill="#4390c9"/>
-<text x="460.08032128514054" y="601" font-size="10" fill="#182230" >159.3</text>
-<text x="365.3333333333333" y="619" font-size="11.5" fill="#182230" >Vite</text>
-<rect class="bar" data-rank="1" x="435.3333333333333" y="610" width="12.008" height="10" rx="2" fill="#219e91"/>
-<text x="451.34132008259024" y="619" font-size="10" fill="#182230" >92.2</text>
-<text x="365.3333333333333" y="637" font-size="11.5" fill="#182230" >webpack</text>
-<rect class="bar" data-rank="6" x="435.3333333333333" y="628" width="191.333" height="10" rx="2" fill="#ad63ad"/>
-<text x="630.6666666666666" y="637" font-size="10" fill="#182230" >1,469.1</text>
-<text x="365.3333333333333" y="655" font-size="11.5" fill="#182230" >Farm</text>
-<rect class="bar" data-rank="5" x="435.3333333333333" y="646" width="25.253" height="10" rx="2" fill="#856ac3"/>
-<text x="464.5865722778118" y="655" font-size="10" fill="#182230" >193.9</text>
-<text x="365.3333333333333" y="673" font-size="11.5" fill="#182230" >Parcel</text>
-<rect class="bar" data-rank="2" x="435.3333333333333" y="664" width="13.571" height="10" rx="2" fill="#2f9faf"/>
-<text x="452.9041816985456" y="673" font-size="10" fill="#182230" >104.2</text>
+<g class="chart" data-metric="Steady (with cache)" data-table="Dev memory (MiB)" data-scale="1597.4">
+<rect x="355.3333333333333" y="592" width="329.3333333333333" height="166" rx="8" fill="#ffffff" stroke="#dce3ec"/>
+<text x="365.3333333333333" y="613" font-size="14" fill="#182230" font-weight="650">Dev steady memory · with cache (MiB)</text>
+<text x="365.3333333333333" y="637" font-size="11.5" fill="#182230" >Rspack CLI</text>
+<rect class="bar" data-rank="5" x="435.3333333333333" y="628" width="20.063" height="10" rx="2" fill="#6c75cc"/>
+<text x="459.39614373356704" y="637" font-size="10" fill="#182230" >167.5</text>
+<text x="365.3333333333333" y="655" font-size="11.5" fill="#182230" >Rsbuild</text>
+<rect class="bar" data-rank="4" x="435.3333333333333" y="646" width="18.877" height="10" rx="2" fill="#4f86d5"/>
+<text x="458.2103418054338" y="655" font-size="10" fill="#182230" >157.6</text>
+<text x="365.3333333333333" y="673" font-size="11.5" fill="#182230" >Vite</text>
+<rect class="bar" data-rank="1" x="435.3333333333333" y="664" width="10.900" height="10" rx="2" fill="#219e91"/>
+<text x="450.2331288343558" y="673" font-size="10" fill="#182230" >91.0</text>
+<text x="365.3333333333333" y="691" font-size="11.5" fill="#182230" >webpack</text>
+<rect class="bar" data-rank="7" x="435.3333333333333" y="682" width="191.333" height="10" rx="2" fill="#ad63ad"/>
+<text x="630.6666666666666" y="691" font-size="10" fill="#182230" >1,597.4</text>
+<text x="365.3333333333333" y="709" font-size="11.5" fill="#182230" >Farm</text>
+<rect class="bar" data-rank="6" x="435.3333333333333" y="700" width="23.872" height="10" rx="2" fill="#8c69bf"/>
+<text x="463.20508326029795" y="709" font-size="10" fill="#182230" >199.3</text>
+<text x="365.3333333333333" y="727" font-size="11.5" fill="#182230" >Parcel</text>
+<rect class="bar" data-rank="2" x="435.3333333333333" y="718" width="12.397" height="10" rx="2" fill="#2c9faa"/>
+<text x="451.73035349108966" y="727" font-size="10" fill="#182230" >103.5</text>
+<text x="365.3333333333333" y="745" font-size="11.5" fill="#182230" >Utoo</text>
+<rect class="bar" data-rank="3" x="435.3333333333333" y="736" width="17.236" height="10" rx="2" fill="#3c97c1"/>
+<text x="456.5693835816535" y="745" font-size="10" fill="#182230" >143.9</text>
 </g>
-<g class="chart" data-metric="Peak (no cache)" data-table="Dev memory (MiB)" data-scale="1706.5">
-<rect x="694.6666666666666" y="538" width="329.3333333333333" height="148" rx="8" fill="#ffffff" stroke="#dce3ec"/>
-<text x="704.6666666666666" y="559" font-size="14" fill="#182230" font-weight="650">Dev peak memory · no cache (MiB)</text>
-<text x="704.6666666666666" y="583" font-size="11.5" fill="#182230" >Rspack CLI</text>
-<rect class="bar" data-rank="3" x="774.6666666666666" y="574" width="21.123" height="10" rx="2" fill="#4390c9"/>
-<text x="799.7901357554448" y="583" font-size="10" fill="#182230" >188.4</text>
-<text x="704.6666666666666" y="601" font-size="11.5" fill="#182230" >Rsbuild</text>
-<rect class="bar" data-rank="2" x="774.6666666666666" y="592" width="18.836" height="10" rx="2" fill="#2f9faf"/>
-<text x="797.5028811407363" y="601" font-size="10" fill="#182230" >168.0</text>
-<text x="704.6666666666666" y="619" font-size="11.5" fill="#182230" >Vite</text>
-<rect class="bar" data-rank="5" x="774.6666666666666" y="610" width="68.819" height="10" rx="2" fill="#856ac3"/>
-<text x="847.4861216915714" y="619" font-size="10" fill="#182230" >613.8</text>
-<text x="704.6666666666666" y="637" font-size="11.5" fill="#182230" >webpack</text>
-<rect class="bar" data-rank="6" x="774.6666666666666" y="628" width="191.333" height="10" rx="2" fill="#ad63ad"/>
-<text x="970" y="637" font-size="10" fill="#182230" >1,706.5</text>
-<text x="704.6666666666666" y="655" font-size="11.5" fill="#182230" >Farm</text>
-<rect class="bar" data-rank="4" x="774.6666666666666" y="646" width="40.464" height="10" rx="2" fill="#617cd0"/>
-<text x="819.1308916886414" y="655" font-size="10" fill="#182230" >360.9</text>
-<text x="704.6666666666666" y="673" font-size="11.5" fill="#182230" >Parcel</text>
-<rect class="bar" data-rank="1" x="774.6666666666666" y="664" width="12.266" height="10" rx="2" fill="#219e91"/>
-<text x="790.932630139662" y="673" font-size="10" fill="#182230" >109.4</text>
+<g class="chart" data-metric="Peak (no cache)" data-table="Dev memory (MiB)" data-scale="1864.1">
+<rect x="694.6666666666666" y="592" width="329.3333333333333" height="166" rx="8" fill="#ffffff" stroke="#dce3ec"/>
+<text x="704.6666666666666" y="613" font-size="14" fill="#182230" font-weight="650">Dev peak memory · no cache (MiB)</text>
+<text x="704.6666666666666" y="637" font-size="11.5" fill="#182230" >Rspack CLI</text>
+<rect class="bar" data-rank="3" x="774.6666666666666" y="628" width="19.060" height="10" rx="2" fill="#3c97c1"/>
+<text x="797.7271247965953" y="637" font-size="10" fill="#182230" >185.7</text>
+<text x="704.6666666666666" y="655" font-size="11.5" fill="#182230" >Rsbuild</text>
+<rect class="bar" data-rank="2" x="774.6666666666666" y="646" width="17.038" height="10" rx="2" fill="#2c9faa"/>
+<text x="795.7050945049442" y="655" font-size="10" fill="#182230" >166.0</text>
+<text x="704.6666666666666" y="673" font-size="11.5" fill="#182230" >Vite</text>
+<rect class="bar" data-rank="6" x="774.6666666666666" y="664" width="65.187" height="10" rx="2" fill="#8c69bf"/>
+<text x="843.8540493178119" y="673" font-size="10" fill="#182230" >635.1</text>
+<text x="704.6666666666666" y="691" font-size="11.5" fill="#182230" >webpack</text>
+<rect class="bar" data-rank="7" x="774.6666666666666" y="682" width="191.333" height="10" rx="2" fill="#ad63ad"/>
+<text x="970" y="691" font-size="10" fill="#182230" >1,864.1</text>
+<text x="704.6666666666666" y="709" font-size="11.5" fill="#182230" >Farm</text>
+<rect class="bar" data-rank="5" x="774.6666666666666" y="700" width="35.873" height="10" rx="2" fill="#6c75cc"/>
+<text x="814.53974214545" y="709" font-size="10" fill="#182230" >349.5</text>
+<text x="704.6666666666666" y="727" font-size="11.5" fill="#182230" >Parcel</text>
+<rect class="bar" data-rank="1" x="774.6666666666666" y="718" width="11.013" height="10" rx="2" fill="#219e91"/>
+<text x="789.6800600826135" y="727" font-size="10" fill="#182230" >107.3</text>
+<text x="704.6666666666666" y="745" font-size="11.5" fill="#182230" >Utoo</text>
+<rect class="bar" data-rank="4" x="774.6666666666666" y="736" width="29.335" height="10" rx="2" fill="#4f86d5"/>
+<text x="808.0015020653398" y="745" font-size="10" fill="#182230" >285.8</text>
 </g>
-<g class="chart" data-metric="Peak (with cache)" data-table="Dev memory (MiB)" data-scale="1662.4">
-<rect x="16" y="696" width="329.3333333333333" height="148" rx="8" fill="#ffffff" stroke="#dce3ec"/>
-<text x="26" y="717" font-size="14" fill="#182230" font-weight="650">Dev peak memory · with cache (MiB)</text>
-<text x="26" y="741" font-size="11.5" fill="#182230" >Rspack CLI</text>
-<rect class="bar" data-rank="3" x="96" y="732" width="20.683" height="10" rx="2" fill="#4390c9"/>
-<text x="120.6825072184793" y="741" font-size="10" fill="#182230" >179.7</text>
-<text x="26" y="759" font-size="11.5" fill="#182230" >Rsbuild</text>
-<rect class="bar" data-rank="2" x="96" y="750" width="18.335" height="10" rx="2" fill="#2f9faf"/>
-<text x="118.33457651588066" y="759" font-size="10" fill="#182230" >159.3</text>
-<text x="26" y="777" font-size="11.5" fill="#182230" >Vite</text>
-<rect class="bar" data-rank="4" x="96" y="768" width="27.416" height="10" rx="2" fill="#617cd0"/>
-<text x="127.4155437921078" y="777" font-size="10" fill="#182230" >238.2</text>
-<text x="26" y="795" font-size="11.5" fill="#182230" >webpack</text>
-<rect class="bar" data-rank="6" x="96" y="786" width="191.333" height="10" rx="2" fill="#ad63ad"/>
-<text x="291.3333333333333" y="795" font-size="10" fill="#182230" >1,662.4</text>
-<text x="26" y="813" font-size="11.5" fill="#182230" >Farm</text>
-<rect class="bar" data-rank="5" x="96" y="804" width="37.809" height="10" rx="2" fill="#856ac3"/>
-<text x="137.80858999037537" y="813" font-size="10" fill="#182230" >328.5</text>
-<text x="26" y="831" font-size="11.5" fill="#182230" >Parcel</text>
-<rect class="bar" data-rank="1" x="96" y="822" width="11.993" height="10" rx="2" fill="#219e91"/>
-<text x="111.9928617260186" y="831" font-size="10" fill="#182230" >104.2</text>
+<g class="chart" data-metric="Peak (with cache)" data-table="Dev memory (MiB)" data-scale="1692.7">
+<rect x="16" y="768" width="329.3333333333333" height="166" rx="8" fill="#ffffff" stroke="#dce3ec"/>
+<text x="26" y="789" font-size="14" fill="#182230" font-weight="650">Dev peak memory · with cache (MiB)</text>
+<text x="26" y="813" font-size="11.5" fill="#182230" >Rspack CLI</text>
+<rect class="bar" data-rank="4" x="96" y="804" width="19.284" height="10" rx="2" fill="#4f86d5"/>
+<text x="119.28366908883244" y="813" font-size="10" fill="#182230" >170.6</text>
+<text x="26" y="831" font-size="11.5" fill="#182230" >Rsbuild</text>
+<rect class="bar" data-rank="2" x="96" y="822" width="17.848" height="10" rx="2" fill="#2c9faa"/>
+<text x="117.84813217541993" y="831" font-size="10" fill="#182230" >157.9</text>
+<text x="26" y="849" font-size="11.5" fill="#182230" >Vite</text>
+<rect class="bar" data-rank="5" x="96" y="840" width="27.185" height="10" rx="2" fill="#6c75cc"/>
+<text x="127.1847738327327" y="849" font-size="10" fill="#182230" >240.5</text>
+<text x="26" y="867" font-size="11.5" fill="#182230" >webpack</text>
+<rect class="bar" data-rank="7" x="96" y="858" width="191.333" height="10" rx="2" fill="#ad63ad"/>
+<text x="291.3333333333333" y="867" font-size="10" fill="#182230" >1,692.7</text>
+<text x="26" y="885" font-size="11.5" fill="#182230" >Farm</text>
+<rect class="bar" data-rank="6" x="96" y="876" width="36.352" height="10" rx="2" fill="#8c69bf"/>
+<text x="136.35186388609912" y="885" font-size="10" fill="#182230" >321.6</text>
+<text x="26" y="903" font-size="11.5" fill="#182230" >Parcel</text>
+<rect class="bar" data-rank="1" x="96" y="894" width="12.196" height="10" rx="2" fill="#219e91"/>
+<text x="112.19641204387467" y="903" font-size="10" fill="#182230" >107.9</text>
+<text x="26" y="921" font-size="11.5" fill="#182230" >Utoo</text>
+<rect class="bar" data-rank="3" x="96" y="912" width="18.221" height="10" rx="2" fill="#3c97c1"/>
+<text x="118.22114570410193" y="921" font-size="10" fill="#182230" >161.2</text>
 </g>
-<text x="16" y="860" font-size="10" fill="#596779" >Memory: macOS process-tree physical footprint.</text>
+<text x="16" y="950" font-size="10" fill="#596779" >Memory: macOS process-tree physical footprint.</text>
 </g>
 </svg>
