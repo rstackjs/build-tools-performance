@@ -19,8 +19,4 @@ export default {
       '...',
     ],
   },
-  experiments: {
-    css: true,
-    html: true,
-  },
 };
