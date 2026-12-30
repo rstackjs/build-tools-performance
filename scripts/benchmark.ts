@@ -1,8 +1,5 @@
-import {
-  execFileSync,
-  spawn,
-  type ChildProcess,
-} from 'node:child_process';
+import { execFileSync, spawn, type ChildProcess } from 'node:child_process';
+import { appendFile } from 'node:fs/promises';
 import os from 'node:os';
 import {
   monitorProcess,
@@ -82,6 +79,9 @@ type NumericPerfMetricKey =
   | 'rootHmr'
   | 'leafHmr'
   | 'hmr'
+  | 'rootHmrBuild'
+  | 'leafHmrBuild'
+  | 'hmrBuild'
   | 'prodBuild'
   | 'prodHotBuild'
   | 'buildColdPeak'
@@ -135,6 +135,8 @@ type ConfigModule = {
 const { config } = (await import(
   `../cases/${caseName}/benchmark-config.mjs`
 )) as ConfigModule;
+const dashboardHmr =
+  process.env.DASHBOARD_HMR === '1' && caseName === 'react-dashboard';
 const runDev = config.dev !== false;
 const timeouts = { ...defaultTimeouts, ...config.timeouts };
 for (const [phase, value] of Object.entries(timeouts)) {
@@ -221,12 +223,20 @@ class BuildTool {
     }
   }
 
-  private launch(script: string, measurement: Measurement): Command {
+  private launch(
+    script: string,
+    measurement: Measurement,
+    measureHmr = false,
+  ): Command {
     const child = spawn(process.execPath, ['--run', script], {
       cwd: caseDir,
       detached: true,
       stdio: ['ignore', 'pipe', 'pipe'],
-      env: { ...process.env, NO_COLOR: '1' },
+      env: {
+        ...process.env,
+        MEASURE_HMR: measureHmr ? '1' : '0',
+        NO_COLOR: '1',
+      },
     });
     const command: Command = {
       monitor: monitorProcess(child),
@@ -249,10 +259,10 @@ class BuildTool {
 
   async startServer(
     measurement: Measurement,
-    cache: 'cold' | 'warm',
+    cache: 'cold' | 'warm' | 'hmr',
   ): Promise<DevServerResult> {
     logger.start(`Running start command: ${this.startScript}`);
-    const command = this.launch(this.startScript, measurement);
+    const command = this.launch(this.startScript, measurement, cache === 'hmr');
     try {
       const time = await commandPhase(
         command,
@@ -517,7 +527,7 @@ const metadata = {
   sampleIntervalMs,
   steadyIdleMs,
   steadyWindowMs,
-  hmrUpdates: 10,
+  hmrUpdates: dashboardHmr ? 2 : 10,
   browserIsolation: 'fresh context per development session',
   timeouts,
   maxAttempts: 2,
@@ -712,7 +722,16 @@ async function runDevBenchmark(
     };
   });
   try {
-    files.forEach((file) => writeFileSync(file.path, file.baseline));
+    if (dashboardHmr && measurement === 'timing') {
+      buildTool.cleanCache();
+      await fse.remove(distDir);
+      if (!browser.connected) browser = await puppeteer.launch();
+      await runDevSession(buildTool, perfResult, 'hmr', measurement, files);
+      await coolDown();
+    }
+    files.forEach((file) =>
+      writeFileSync(file.path, dashboardHmr ? file.original : file.baseline),
+    );
     buildTool.cleanCache();
     await fse.remove(distDir);
     if (!browser.connected) browser = await puppeteer.launch();
@@ -728,7 +747,7 @@ async function runDevBenchmark(
 async function runDevSession(
   buildTool: BuildTool,
   perfResult: PerfResultMap,
-  cache: 'cold' | 'warm',
+  cache: 'cold' | 'warm' | 'hmr',
   measurement: Measurement,
   files: { path: string; baseline: string; marker: string }[],
 ) {
@@ -741,6 +760,9 @@ async function runDevSession(
     steady?: object;
     startupTime?: number;
     hmrTimes?: number[];
+    hmrStats?: object[];
+    writes?: number[];
+    appended?: number[];
   };
   let onDisconnected: () => void;
   const failure = Promise.race([
@@ -806,12 +828,88 @@ async function runDevSession(
         return startupTime;
       },
     );
-    if (measurement === 'timing')
-      metrics[cache === 'cold' ? 'devColdStart' : 'devHotStart'] = startupTime;
     let navigated = false;
     page.on('framenavigated', (frame) => {
       if (frame === sessionPage.mainFrame()) navigated = true;
     });
+    if (cache === 'hmr') {
+      // One root edit, then one leaf edit in a fresh memory-cache session.
+      // Start latency timing after append and use Chrome's execution timestamp.
+      await sleep(1000);
+      const hmrTimes: number[] = [];
+      const writes: number[] = [];
+      const appended: number[] = [];
+      for (const [i, file] of files.entries()) {
+        const marker = 'benchmark-hmr-' + i;
+        await phase(marker, timeouts.hmr, async (signal) => {
+          const executed = new Promise<number>((resolve) => {
+            const listener = (event: ConsoleMessage) => {
+              const [name, timestamp] = event.text().split(' ');
+              if (name === marker) resolve(Number(timestamp));
+            };
+            sessionPage.on('console', listener);
+            signal.addEventListener(
+              'abort',
+              () => sessionPage.off('console', listener),
+              { once: true },
+            );
+          });
+          writes.push(Date.now());
+          await appendFile(
+            file.path,
+            `\nconsole.log(${JSON.stringify(marker)}, Date.now());\n`,
+          );
+          const started = Date.now();
+          appended.push(started);
+          const elapsed = (await executed) - started;
+          if (!(elapsed > 0))
+            throw new Error('Invalid HMR execution timestamp');
+          hmrTimes.push(elapsed);
+        });
+      }
+      await phase('HMR idle', timeouts.page, idle);
+      if (navigated) throw new Error('Full page reload during HMR');
+      const hmrStats = [
+        ...command.monitor.output.stdout.matchAll(/HMR_STATS (.+)/g),
+      ]
+        .map((match) => JSON.parse(match[1]))
+        .filter((row) =>
+          row.files.some((name: string) =>
+            files.some((file) => file.path === name),
+          ),
+        );
+      if (hmrStats.length !== files.length)
+        throw new Error(
+          'Missing or duplicate builds: ' + JSON.stringify(hmrStats),
+        );
+      const builds = hmrStats.map((row, i) => {
+        if (
+          row.cache !== 'memory' ||
+          row.errors ||
+          row.files.length !== 1 ||
+          row.files[0] !== files[i].path ||
+          !(row.startTime >= writes[i]) ||
+          !(row.endTime > row.startTime)
+        )
+          throw new Error('Unexpected HMR compilation: ' + JSON.stringify(row));
+        return row.endTime - row.startTime;
+      });
+      [metrics.rootHmr, metrics.leafHmr] = hmrTimes;
+      [metrics.rootHmrBuild, metrics.leafHmrBuild] = builds;
+      metrics.hmr = (hmrTimes[0] + hmrTimes[1]) / 2;
+      metrics.hmrBuild = (builds[0] + builds[1]) / 2;
+      details = {
+        succeeded: true,
+        startupTime,
+        hmrTimes,
+        hmrStats,
+        writes,
+        appended,
+      };
+      return;
+    }
+    if (measurement === 'timing')
+      metrics[cache === 'cold' ? 'devColdStart' : 'devHotStart'] = startupTime;
     const updateModule = async (
       file: string,
       content: string,
@@ -841,7 +939,8 @@ async function runDevSession(
       });
     };
     // Warm timing sessions only measure startup; memory sessions need HMR load.
-    const runHmr = cache === 'cold' || measurement === 'memory';
+    const runHmr =
+      (!dashboardHmr && cache === 'cold') || measurement === 'memory';
     const hmrTimes: number[] = [];
     if (runHmr) {
       for (let update = 0; update < 10; update++) {
@@ -856,7 +955,7 @@ async function runDevSession(
         );
       }
     }
-    if (measurement === 'timing' && cache === 'cold') {
+    if (measurement === 'timing' && cache === 'cold' && !dashboardHmr) {
       metrics.rootHmr = median(hmrTimes.filter((_, index) => index % 2 === 0));
       metrics.leafHmr = median(hmrTimes.filter((_, index) => index % 2 === 1));
       metrics.hmr = (metrics.rootHmr + metrics.leafHmr) / 2;
@@ -884,7 +983,7 @@ async function runDevSession(
     }
     // Restore the baseline for the following warm startup, awaiting each
     // rebuild before graceful shutdown flushes the cache.
-    if (cache === 'cold') {
+    if (cache === 'cold' && !dashboardHmr) {
       for (const file of files)
         await updateModule(file.path, file.baseline, file.marker);
     }
@@ -989,7 +1088,12 @@ async function benchAllCases(): Promise<void> {
       logger.info(`${buildTool.name}: ${measurement} pass`);
       for (const unit of runDev ? ['dev', 'build'] : ['build']) {
         // Only production builds need a separate memory pass in this comparison.
-        if (measurement === 'memory' && unit === 'dev' && process.env.SKIP_DEV_MEMORY === '1') continue;
+        if (
+          measurement === 'memory' &&
+          unit === 'dev' &&
+          process.env.SKIP_DEV_MEMORY === '1'
+        )
+          continue;
         const context = { tool: buildTool.name, measurement, unit, iteration };
         const persistAttempts = () =>
           writeFileSync(
@@ -1174,7 +1278,7 @@ if (failures.length) {
 }
 for (const { label, columns } of columnGroups) {
   logger.log(`${label}:\n`);
-  if (!columns.slice(1).some(column => column.data)) continue;
+  if (!columns.slice(1).some((column) => column.data)) continue;
   const table = buildMarkdownTable(columns);
   console.log(`${table}\n`);
   markdown += `### ${label}\n\n${table}\n\n`;

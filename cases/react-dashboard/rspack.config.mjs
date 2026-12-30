@@ -2,7 +2,10 @@ import { rspack } from '@rspack/core';
 import { ReactRefreshRspackPlugin } from '@rspack/plugin-react-refresh';
 import { port, production, sourceMap, swcOptions } from './settings.mjs';
 
+const measureHmr = process.env.MEASURE_HMR === '1' && !production;
+
 export default {
+  ...(measureHmr && { cache: { type: 'memory' } }),
   extends: '../../shared/rspack.config.mjs',
   entry: './src/index.tsx',
   devtool: sourceMap ? 'source-map' : false,
@@ -25,6 +28,25 @@ export default {
       minify: false,
     }),
     !production && new ReactRefreshRspackPlugin(),
+    measureHmr && {
+      apply(compiler) {
+        compiler.hooks.done.tap('HmrBenchmark', (stats) => {
+          const files = [...(compiler.modifiedFiles ?? [])];
+          if (!files.length) return;
+          const { startTime, endTime } = stats.compilation;
+          console.log(
+            'HMR_STATS ' +
+              JSON.stringify({
+                files,
+                startTime,
+                endTime,
+                errors: stats.hasErrors(),
+                cache: compiler.options.cache.type,
+              }),
+          );
+        });
+      },
+    },
   ].filter(Boolean),
   devServer: { port, historyApiFallback: true },
 };
