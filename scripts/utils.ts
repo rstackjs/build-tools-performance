@@ -37,13 +37,16 @@ export async function getFileSizes(targetDir: string) {
 
   await Promise.all(
     files.map((file) =>
-      fse.readFile(file, 'utf-8').then((content) => {
+      fse.readFile(file).then((content) => {
         outputSize += Buffer.byteLength(content);
         gzippedSize += gzipSizeSync(content);
       }),
     ),
   );
 
+  if (process.env.DASHBOARD_ONLY === '1' && process.env.RESULTS_DIR) {
+    await fse.writeJson(path.join(process.env.RESULTS_DIR, 'bytes.json'), { outputSize, gzippedSize });
+  }
   return {
     outputSize: formatFileSize(outputSize),
     gzippedSize: formatFileSize(gzippedSize),

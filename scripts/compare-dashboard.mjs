@@ -8,27 +8,23 @@ const versions = ['2.3.0', '2.4.0-rc.0'];
 const samples = [[], []];
 const env = read('wA', 'environment');
 assert.equal(env.case, 'react-dashboard');
-assert.equal(env.hmrUpdates, 2);
+assert.equal(env.hmrUpdates, 24);
+assert.equal(env.browserIsolation, 'no browser');
 assert.equal(env.runTimes, 1);
 assert.equal(env.warmupTimes, 0);
 const metrics = [
   ['Cold build (ms)', 'prodBuild'],
   ['Persistent cache build (ms)', 'prodHotBuild'],
   ['Cold build peak (MiB)', 'buildColdPeak'],
-  ['Cached build peak (MiB)', 'buildHotPeak'],
   ['HMR build (ms)', 'hmrBuild'],
   ['HMR build, root (ms)', 'rootHmrBuild'],
   ['HMR build, leaf (ms)', 'leafHmrBuild'],
-  ['HMR to Chrome (ms)', 'hmr'],
-  ['HMR to Chrome, root (ms)', 'rootHmr'],
-  ['HMR to Chrome, leaf (ms)', 'leafHmr'],
-  ['Dev startup, cold (ms)', 'devColdStart'],
-  ['Dev startup, cached (ms)', 'devHotStart'],
   ['Output (kB)', 'outputSize'],
   ['Gzip (kB)', 'gzippedSize'],
 ];
 let retries = 0;
 const order = ['AB', 'BA', 'BA', 'AB', 'BA', 'AB', 'AB', 'BA', 'AB', 'BA'];
+const mean = (values) => values.reduce((sum, x) => sum + x, 0) / values.length;
 const blocks = order.flatMap((pair, i) => [...pair].map((c) => i + 1 + c));
 for (const block of ['wA', 'wB', 'xB', 'xA', ...blocks]) {
   const index = block.endsWith('A') ? 0 : 1;
@@ -38,17 +34,41 @@ for (const block of ['wA', 'wB', 'xB', 'xA', ...blocks]) {
   assert.equal(runs.length, 1);
   const sample = runs[0][tool];
   const summary = read(block, 'summary').tools[tool];
-  sample.outputSize = Number(summary.outputSize);
-  sample.gzippedSize = Number(summary.gzippedSize);
+  const edits = read(block, 'hmr');
+  assert.equal(edits.length, 24);
+  for (const [i, edit] of edits.entries()) {
+    assert.equal(edit.warmup, i < 4);
+    assert.equal(
+      edit.file,
+      i % 2 ? 'generated/overview/summary/Metric.tsx' : 'app/Shell.tsx',
+    );
+    assert.equal(edit.ms, edit.endTime - edit.startTime);
+    assert.ok(
+      edit.ms > 0 &&
+        edit.assets.some((name) => name.endsWith('.hot-update.js')),
+    );
+  }
+  const times = edits.slice(4).map((edit) => edit.ms);
+  sample.rootHmrBuild = mean(times.filter((_, i) => i % 2 === 0));
+  sample.leafHmrBuild = mean(times.filter((_, i) => i % 2 === 1));
+  sample.hmrBuild = mean(times);
+  assert.equal(sample.prodBuild > 0 && sample.prodHotBuild > 0, true);
+  assert.equal(sample.hmr, undefined);
+
+  const bytes = read(block, 'bytes');
+  for (const key of ['outputSize', 'gzippedSize']) {
+    sample[key] = bytes[key] / 1000;
+    assert.equal(sample[key].toFixed(1), summary[key]);
+  }
   for (const [, key] of metrics)
     assert.ok(
       Number.isFinite(sample[key]) && sample[key] > 0,
       block + ' ' + key,
     );
-  assert.equal(sample.hmr, (sample.rootHmr + sample.leafHmr) / 2);
-  assert.equal(
-    sample.hmrBuild,
-    (sample.rootHmrBuild + sample.leafHmrBuild) / 2,
+  assert.ok(
+    Math.abs(
+      sample.hmrBuild - (sample.rootHmrBuild + sample.leafHmrBuild) / 2,
+    ) < 1e-8,
   );
   if (!blocks.includes(block)) continue;
   retries += read(block, 'attempts').filter((a) => !a.succeeded).length;
@@ -56,16 +76,16 @@ for (const block of ['wA', 'wB', 'xB', 'xA', ...blocks]) {
 }
 console.log('# Rspack on react-dashboard');
 console.log(
-  `\nOne macOS runner · ${env.cpuModel} · ${env.cpus} CPUs · Node ${env.node}\n`,
+  `\nOne ${env.platform} ${env.arch} runner · ${env.cpuModel} · ${env.cpus} CPUs · Node ${env.node}\n`,
 );
 console.log(
   `A = 2.3.0, B = 2.4.0-rc.0. Two warmups each (wA wB xB xA, excluded), then ${order.join(' ')}. Serial execution. All ten measured pairs included. Measured retries: ${retries}.\n`,
 );
 console.log(
-  'Each HMR session uses memory cache and appends a console marker to app/Shell.tsx, then generated/overview/summary/Metric.tsx. Each round averages root and leaf equally. Build = Rspack compilation.endTime − startTime. To Chrome = append completion to marker execution, including the build. Full reloads fail the test.\n',
+  'Only the overview route is active in watch mode. Each session has two warmup and ten measured pairs of JSX edits in app/Shell.tsx and generated/overview/summary/Metric.tsx. HMR uses memory cache. Each edit must emit hot-update JavaScript. Time = compilation.endTime − startTime. No browser runs. Each session averages its 20 measured edits.\n',
 );
 console.log(
-  'Build and startup use separate cold and persistent-cache passes. Peak physical footprint is sampled in a separate production pass. Output excludes source maps, license text and JSON.\n',
+  'Production builds cover all routes. Cold and persistent-cache timings use separate CLI processes. Peak process-tree RSS is sampled separately every 50 ms. Output sums asset bytes and per-file gzip bytes, excluding source maps, license text and JSON.\n',
 );
 console.log(
   'Version columns are arithmetic means over ten rounds. Change uses the unrounded means. Paired median is the median of ten B/A − 1 changes. Lower is better.\n',
@@ -74,7 +94,6 @@ console.log(
   '| Metric | 2.3.0 | 2.4.0-rc.0 | Change | B lower | Paired median |',
 );
 console.log('|---|---:|---:|---:|---:|---:|');
-const mean = (values) => values.reduce((sum, x) => sum + x, 0) / values.length;
 const pct = (x) => x.toFixed(1) + '%';
 const rows = (key) => samples.map((group) => group.map((row) => row[key]));
 for (const [label, key] of metrics) {
@@ -84,13 +103,6 @@ for (const [label, key] of metrics) {
     `| ${label} | ${mean(a).toFixed(2)} | ${mean(b).toFixed(2)} | ${pct((mean(b) / mean(a) - 1) * 100)} | ${changes.filter((x) => x < 0).length}/10 | ${pct(median(changes))} |`,
   );
 }
-console.log(
-  '\nHMR to Chrome, rounded down to whole milliseconds as in the 2.0 report: ' +
-    rows('hmr')
-      .map((values) => Math.floor(mean(values)))
-      .join(' → ') +
-    ' ms.',
-);
 console.log('\n## Measured samples by pair number\n');
 console.log('| Metric | 2.3.0 | 2.4.0-rc.0 |\n|---|---|---|');
 for (const [label, key] of metrics) {

@@ -10,18 +10,16 @@ permissions:
 
 jobs:
   dashboard:
-    runs-on: macos-15
+    runs-on: ubuntu-24.04
     timeout-minutes: 90
     env:
       NODE_OPTIONS: '--max-old-space-size=4096'
       PUPPETEER_SKIP_DOWNLOAD: 'true'
-      PUPPETEER_EXECUTABLE_PATH: '/Applications/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing'
       CASE: react-dashboard
       TOOLS: rspack
       WARMUP_TIMES: '0'
       RUN_TIMES: '1'
-      DASHBOARD_HMR: '1'
-      SKIP_DEV_MEMORY: '1'
+      DASHBOARD_ONLY: '1'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -36,7 +34,6 @@ jobs:
           npm install --global corepack@latest --force
           corepack enable
           pnpm -v
-          "$PUPPETEER_EXECUTABLE_PATH" --version
           mkdir -p results
           for id in A B; do
             git worktree add --detach "$RUNNER_TEMP/$id" HEAD
@@ -66,7 +63,10 @@ jobs:
             echo "::group::Block $block"
             (
               cd "$RUNNER_TEMP/${block: -1}"
-              RESULTS_DIR="$GITHUB_WORKSPACE/results/$block" pnpm benchmark
+              export RESULTS_DIR="$GITHUB_WORKSPACE/results/$block"
+              pnpm benchmark
+              cd cases/react-dashboard
+              NODE_ENV=development node ../../scripts/dashboard-hmr.mjs
             )
             echo "::endgroup::"
             cat "results/$block/runs.json"
