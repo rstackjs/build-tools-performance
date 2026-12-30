@@ -1,5 +1,5 @@
 name: Benchmark
-run-name: Rspack 2.3.0 vs 2.4.0-rc.0 on react-dashboard (one runner)
+run-name: Rspack 2.3.0 vs 2.4.0-rc.0 on react-dashboard (8 paired runs)
 on:
   push:
     branches: [jserfeng/compare-rspack-2-4-dashboard]
@@ -18,8 +18,9 @@ jobs:
       PUPPETEER_EXECUTABLE_PATH: '/Applications/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing'
       CASE: react-dashboard
       TOOLS: rspack
-      WARMUP_TIMES: '1'
-      RUN_TIMES: '3'
+      WARMUP_TIMES: '0'
+      RUN_TIMES: '1'
+      SKIP_DEV_MEMORY: '1'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -58,9 +59,9 @@ jobs:
             )
           done
           diff -qr "$RUNNER_TEMP/A/cases/react-dashboard/src" "$RUNNER_TEMP/B/cases/react-dashboard/src"
-      - name: Measure A, B, B, A serially on this machine
+      - name: Warm up once, then measure eight adjacent pairs in balanced order
         run: |
-          for block in 1A 2B 3B 4A; do
+          for block in 0A 0B 1A 1B 2B 2A 3B 3A 4A 4B 5B 5A 6A 6B 7A 7B 8B 8A; do
             echo "::group::Block $block"
             (
               cd "$RUNNER_TEMP/${block:1}"

@@ -6,7 +6,7 @@ const read = (block, name) =>
   JSON.parse(readFileSync(`results/${block}/${name}.json`, 'utf8'));
 const versions = ['2.3.0', '2.4.0-rc.0'];
 const samples = [[], []];
-const env = read('1A', 'environment');
+const env = read('0A', 'environment');
 const metrics = [
   ['Cold build (ms)', 'prodBuild'],
   ['Persistent cache build (ms)', 'prodHotBuild'],
@@ -16,7 +16,8 @@ const metrics = [
   ['HMR, leaf (ms)', 'leafHmr'],
 ];
 let retries = 0;
-for (const block of ['1A', '2B', '3B', '4A']) {
+const order = ['AB', 'BA', 'BA', 'AB', 'BA', 'AB', 'AB', 'BA'];
+for (const block of order.flatMap((pair, i) => [...pair].map(c => (i+1)+c))) {
   const index = block.endsWith('A') ? 0 : 1;
   assert.deepEqual(read(block, 'environment'), env);
   const runs = read(block, 'runs').slice(env.warmupTimes);
@@ -30,15 +31,18 @@ for (const block of ['1A', '2B', '3B', '4A']) {
 }
 console.log('# Rspack on react-dashboard');
 console.log(`\nOne macOS runner · ${env.cpuModel} · ${env.cpus} CPUs · Node ${env.node}\n`);
-console.log(`Order A B B A. Each block uses ${env.warmupTimes} timing warmup and ${env.runTimes} measured iterations. Values are medians over ${samples[0].length} iterations per version. Retries across all passes: ${retries}.\n`);
-console.log('Each HMR round alternates five root and five leaf edits. Latency runs from the file write to the updated code executing in Chrome. The overall round score averages the two medians. Peak memory uses a separate process-tree physical footprint pass.\n');
-console.log('| Metric | 2.3.0 (A) | 2.4.0-rc.0 (B) | Change vs A |');
-console.log('|---|---:|---:|---:|');
+console.log(`A = 2.3.0, B = 2.4.0-rc.0. One warmup per version (0A and 0B, excluded), then ${order.join(' ')}. Each pair runs serially. All ${order.length} pairs are included. Measured retries: ${retries}.\n`);
+console.log('The change is the median of the eight within-pair percentage changes (B/A − 1). The version columns show separate medians. Lower is better. Each HMR round averages the medians of five root and five leaf edits, from file write to execution in Chrome. Production peak memory is sampled separately.\n');
+console.log('| Metric | 2.3.0 | 2.4.0-rc.0 | Paired change | B lower | AB change | BA change |');
+console.log('|---|---:|---:|---:|---:|---:|---:|');
+const pct = x => x.toFixed(1) + '%';
 for (const [label, key] of metrics) {
-  const [a,b] = samples.map(rows => median(rows.map(row => row[key])));
-  console.log(`| ${label} | ${a.toFixed(2)} | ${b.toFixed(2)} | ${((b/a-1)*100).toFixed(1)}% |`);
+  const [a,b] = samples.map(rows => rows.map(row => row[key]));
+  const changes = a.map((v,i) => (b[i]/v-1)*100);
+  const grouped = ['AB','BA'].map(mode => median(changes.filter((_,i) => order[i]===mode)));
+  console.log(`| ${label} | ${median(a).toFixed(2)} | ${median(b).toFixed(2)} | ${pct(median(changes))} | ${changes.filter(x=>x<0).length}/8 | ${pct(grouped[0])} | ${pct(grouped[1])} |`);
 }
-console.log('\n## Measured samples in run order\n');
+console.log('\n## Measured samples by pair number\n');
 console.log('| Metric | 2.3.0 | 2.4.0-rc.0 |\n|---|---|---|');
 for (const [label, key] of metrics) {
   const cells = samples.map(rows => rows.map(row => row[key].toFixed(2)).join(', '));

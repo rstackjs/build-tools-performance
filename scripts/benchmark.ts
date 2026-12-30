@@ -988,6 +988,8 @@ async function benchAllCases(): Promise<void> {
       if (measurement === 'memory' && iteration < warmupTimes) continue;
       logger.info(`${buildTool.name}: ${measurement} pass`);
       for (const unit of runDev ? ['dev', 'build'] : ['build']) {
+        // Only production builds need a separate memory pass in this comparison.
+        if (measurement === 'memory' && unit === 'dev' && process.env.SKIP_DEV_MEMORY === '1') continue;
         const context = { tool: buildTool.name, measurement, unit, iteration };
         const persistAttempts = () =>
           writeFileSync(
@@ -1172,6 +1174,7 @@ if (failures.length) {
 }
 for (const { label, columns } of columnGroups) {
   logger.log(`${label}:\n`);
+  if (!columns.slice(1).some(column => column.data)) continue;
   const table = buildMarkdownTable(columns);
   console.log(`${table}\n`);
   markdown += `### ${label}\n\n${table}\n\n`;
