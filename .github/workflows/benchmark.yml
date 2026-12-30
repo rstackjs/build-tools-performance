@@ -1,96 +1,81 @@
 name: Benchmark
-
+run-name: Rspack 2.3.0 vs 2.4.0-rc.0 on react-dashboard (one runner)
 on:
-  pull_request:
-    branches: [main]
-    paths-ignore:
-      - '**/*.md'
-      - 'assets/charts/**'
-
   push:
-    branches: [main]
-    paths-ignore:
-      - '**/*.md'
-      - 'assets/charts/**'
-
-  merge_group:
-
+    branches: [jserfeng/compare-rspack-2-4-dashboard]
   workflow_dispatch:
 
-concurrency:
-  # Group by PR to cancel outdated runs; unique run IDs keep non-PR runs independent.
-  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+permissions:
+  contents: read
 
 jobs:
-  benchmark:
-    runs-on: ${{ matrix.os }}
+  dashboard:
+    runs-on: macos-15
     timeout-minutes: 90
     env:
       NODE_OPTIONS: '--max-old-space-size=4096'
       PUPPETEER_SKIP_DOWNLOAD: 'true'
       PUPPETEER_EXECUTABLE_PATH: '/Applications/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing'
-    strategy:
-      fail-fast: true
-      matrix:
-        os: [macos-15]
-        case:
-          [
-            react-dashboard,
-            react-1k,
-            react-5k,
-            react-10k,
-            ui-components,
-            popular-libs,
-          ]
-
+      CASE: react-dashboard
+      TOOLS: rspack
+      WARMUP_TIMES: '1'
+      RUN_TIMES: '3'
     steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          fetch-depth: 1
-
-      - name: Install Pnpm
-        run: |
-          npm i -g corepack@latest -g --force && corepack enable
-          pnpm -v
-
-      - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: 24.24.0
-
-      - name: Setup Bun
-        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
-
-      - name: Install Global Dependencies
+          package-manager-cache: false
+      - name: Prepare identical fixtures with frozen CLI and core versions
         run: |
-          npm i cross-env -g
-
-      - name: Install Dependencies
-        run: pnpm install
-
-      - name: Test memory sampler
-        run: pnpm test
-
-      - name: Typecheck dashboard
-        if: matrix.case == 'react-dashboard'
-        run: pnpm --filter react-dashboard typecheck
-
-      - name: Run Benchmark
-        run: cross-env CASE=${{ matrix.case }} pnpm benchmark
-
-      - name: Publish benchmark summary
-        if: always()
-        run: |
-          for summary in results/*/summary.md; do
-            if [ -f "$summary" ]; then cat "$summary" >> "$GITHUB_STEP_SUMMARY"; fi
+          npm install --global corepack@latest --force
+          corepack enable
+          pnpm -v
+          "$PUPPETEER_EXECUTABLE_PATH" --version
+          mkdir -p results
+          for id in A B; do
+            git worktree add --detach "$RUNNER_TEMP/$id" HEAD
+            (
+              cd "$RUNNER_TEMP/$id"
+              version=2.3.0
+              if [ "$id" = B ]; then
+                version=2.4.0-rc.0
+                git restore --source=4f890a2eff05ce5134886c169e054b7542d9d9e4 -- package.json pnpm-lock.yaml
+              fi
+              pnpm install --frozen-lockfile
+              node - "$version" <<'NODE'
+          const assert = require('node:assert/strict');
+          const cli = require('node:module').createRequire(require.resolve('@rspack/cli/package.json'));
+          for (const pkg of [require('@rspack/cli/package.json'), require('@rspack/core/package.json'), cli('@rspack/core/package.json')]) {
+            console.log(pkg.name, pkg.version);
+            assert.equal(pkg.version, process.argv[2]);
+          }
+          NODE
+              pnpm --filter react-dashboard typecheck
+            )
           done
-
-      - name: Upload benchmark samples
+          diff -qr "$RUNNER_TEMP/A/cases/react-dashboard/src" "$RUNNER_TEMP/B/cases/react-dashboard/src"
+      - name: Measure A, B, B, A serially on this machine
+        run: |
+          for block in 1A 2B 3B 4A; do
+            echo "::group::Block $block"
+            (
+              cd "$RUNNER_TEMP/${block:1}"
+              RESULTS_DIR="$GITHUB_WORKSPACE/results/$block" pnpm benchmark
+            )
+            echo "::endgroup::"
+            cat "results/$block/runs.json"
+          done
+      - name: Compare all measured samples
+        run: node scripts/compare-dashboard.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash
+      - name: Upload environment, raw samples and retries
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: benchmark-${{ matrix.os }}-${{ matrix.case }}
+          name: rspack-dashboard-samples
           path: results/
           if-no-files-found: warn
