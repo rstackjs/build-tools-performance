@@ -11,9 +11,9 @@
     "test": "rs test"
   },
   "devDependencies": {
-    "@farmfe/cli": "^1.0.5",
-    "@farmfe/core": "1.7.11",
-    "@farmfe/plugin-react": "^1.2.6",
+    "@farmfe/cli": "^2.0.0",
+    "@farmfe/core": "2.0.2",
+    "@farmfe/plugin-react": "^2.0.1",
     "@pmmmwh/react-refresh-webpack-plugin": "^0.6.3",
     "@rollup/plugin-alias": "^6.1.0",
     "@rollup/plugin-commonjs": "^29.1.2",

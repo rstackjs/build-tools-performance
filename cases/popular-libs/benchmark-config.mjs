@@ -7,7 +7,8 @@ export const config = {
     'rolldown',
     'webpack',
     'esbuild',
-    'farm',
+    // Farm 2.0.2 produces a bundle that throws on Zod's $constructor at runtime.
+    // 'farm',
     'utoo',
     'parcel',
   ],
