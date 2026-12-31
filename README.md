@@ -6,7 +6,7 @@ Benchmark comparing JavaScript bundlers and build tools ([Rspack](https://github
 
 See [metrics](#metrics) and [notes](#notes) for details.
 
-> Data from [GitHub Actions](https://github.com/rstackjs/build-tools-performance/actions/runs/51263990743) (2026-12-23 UTC+8, benchmark commit `63e94026`). Memory uses macOS process-tree physical footprint.
+> Data from [GitHub Actions](https://github.com/rstackjs/build-tools-performance/actions/runs/52893259822) (2026-12-31 UTC+8, benchmark commit `2f2ac3b8`). Memory uses macOS process-tree physical footprint.
 
 ---
 
@@ -32,47 +32,47 @@ CASE=react-dashboard pnpm benchmark
 
 Development metrics:
 
-| Name                  | Startup (no cache) | Startup (with cache) | HMR    |
-| --------------------- | ------------------ | -------------------- | ------ |
-| Rspack CLI 2.4.0-rc.0 | 2178ms🥈           | 1738ms🥈             | 97ms🥉 |
-| Rsbuild 2.4.0-rc.0    | 1632ms🥇           | 1327ms🥇             | 77ms🥇 |
-| Vite 8.4.4            | 8931ms             | 2363ms               | 131ms  |
-| webpack 5.114.0       | 9321ms             | 3980ms               | 482ms  |
-| Utoo 1.6.22           | 4711ms             | 1844ms🥉             | 89ms🥈 |
-| Parcel 3.0.0-alpha.5  | 3486ms🥉           | 3394ms               | 262ms  |
+| Name                 | Startup (no cache) | Startup (with cache) | HMR    |
+| -------------------- | ------------------ | -------------------- | ------ |
+| Rspack CLI 2.4.0     | 1652ms🥇           | 1208ms🥈             | 76ms🥈 |
+| Rsbuild 2.4.0        | 1771ms🥈           | 1155ms🥇             | 53ms🥇 |
+| Vite 8.4.6           | 8908ms             | 3046ms               | 86ms🥉 |
+| webpack 5.114.5      | 9339ms             | 7027ms               | 600ms  |
+| Utoo 1.6.26          | 5555ms             | 2711ms🥉             | 88ms   |
+| Parcel 3.0.0-alpha.5 | 5469ms🥉           | 3851ms               | 275ms  |
 
 Build metrics:
 
-| Name                  | Build (no cache) | Build (with cache) | Output size | Gzipped size |
-| --------------------- | ---------------- | ------------------ | ----------- | ------------ |
-| Rspack CLI 2.4.0-rc.0 | 5137ms           | 2142ms🥈           | 8430.7kB🥇  | 1125.9kB     |
-| Rsbuild 2.4.0-rc.0    | 5069ms🥉         | 1801ms🥇           | 8498.4kB🥉  | 1123.8kB🥉   |
-| Vite 8.4.4            | 4601ms🥈         | 2935ms             | 8476.4kB🥈  | 1046.8kB🥈   |
-| webpack 5.114.0       | 35419ms          | 15822ms            | 8738.0kB    | 1140.8kB     |
-| Utoo 1.6.22           | 25964ms          | 3265ms             | 8764.6kB    | 1000.2kB🥇   |
-| Parcel 3.0.0-alpha.5  | 2909ms🥇         | 2720ms🥉           | 12471.4kB   | 1148.2kB     |
+| Name                 | Build (no cache) | Build (with cache) | Output size | Gzipped size |
+| -------------------- | ---------------- | ------------------ | ----------- | ------------ |
+| Rspack CLI 2.4.0     | 4551ms🥉         | 1649ms🥇           | 8454.4kB🥈  | 1134.5kB     |
+| Rsbuild 2.4.0        | 5287ms           | 2178ms🥈           | 8515.5kB    | 1129.6kB🥉   |
+| Vite 8.4.6           | 4288ms🥈         | 3942ms             | 8387.2kB🥇  | 1023.9kB🥈   |
+| webpack 5.114.5      | 51047ms          | 16135ms            | 8463.2kB🥉  | 1140.9kB     |
+| Utoo 1.6.26          | 39329ms          | 2973ms             | 8800.3kB    | 1012.0kB🥇   |
+| Parcel 3.0.0-alpha.5 | 3014ms🥇         | 2867ms🥉           | 12514.9kB   | 1162.3kB     |
 
 Dev memory (MiB):
 
-| Name                  | Steady (no cache) | Steady (with cache) | Peak (no cache) | Peak (with cache) |
-| --------------------- | ----------------- | ------------------- | --------------- | ----------------- |
-| Rspack CLI 2.4.0-rc.0 | 284.8             | 271.4               | 297.2🥈         | 271.4🥈           |
-| Rsbuild 2.4.0-rc.0    | 275.3🥉           | 255.8🥉             | 298.0🥉         | 284.1             |
-| Vite 8.4.4            | 254.1🥈           | 132.6🥇             | 1469.9          | 259.2🥇           |
-| webpack 5.114.0       | 770.6             | 696.7               | 880.6           | 850.8             |
-| Utoo 1.6.22           | 153.4🥇           | 234.4🥈             | 493.5           | 272.4🥉           |
-| Parcel 3.0.0-alpha.5  | 277.5             | 279.9               | 278.1🥇         | 280.5             |
+| Name                 | Steady (no cache) | Steady (with cache) | Peak (no cache) | Peak (with cache) |
+| -------------------- | ----------------- | ------------------- | --------------- | ----------------- |
+| Rspack CLI 2.4.0     | 296.4             | 263.1               | 297.2🥉         | 265.4🥈           |
+| Rsbuild 2.4.0        | 276.7🥉           | 245.4🥉             | 288.1🥈         | 247.2🥇           |
+| Vite 8.4.6           | 247.4🥈           | 136.5🥈             | 1136.6          | 283.1             |
+| webpack 5.114.5      | 778.2             | 735.1               | 888.8           | 782.3             |
+| Utoo 1.6.26          | 180.1🥇           | 98.9🥇              | 503.3           | 272.2🥉           |
+| Parcel 3.0.0-alpha.5 | 282.1             | 277.4               | 282.1🥇         | 277.5             |
 
 Build memory (MiB):
 
-| Name                  | Peak (no cache) | Peak (with cache) |
-| --------------------- | --------------- | ----------------- |
-| Rspack CLI 2.4.0-rc.0 | 930.7🥉         | 718.4             |
-| Rsbuild 2.4.0-rc.0    | 914.8🥈         | 703.5🥉           |
-| Vite 8.4.4            | 1434.0          | 1422.0            |
-| webpack 5.114.0       | 3176.2          | 2026.1            |
-| Utoo 1.6.22           | 2084.0          | 502.7🥇           |
-| Parcel 3.0.0-alpha.5  | 624.2🥇         | 626.4🥈           |
+| Name                 | Peak (no cache) | Peak (with cache) |
+| -------------------- | --------------- | ----------------- |
+| Rspack CLI 2.4.0     | 872.8🥉         | 666.5             |
+| Rsbuild 2.4.0        | 854.8🥈         | 646.1🥉           |
+| Vite 8.4.6           | 965.4           | 967.0             |
+| webpack 5.114.5      | 3066.4          | 2053.5            |
+| Utoo 1.6.26          | 2089.9          | 501.4🥇           |
+| Parcel 3.0.0-alpha.5 | 628.2🥇         | 628.4🥈           |
 
 </details>
 
@@ -98,55 +98,55 @@ CASE=react-1k pnpm benchmark
 
 Development metrics:
 
-| Name                  | Startup (no cache) | Startup (with cache) | HMR    |
-| --------------------- | ------------------ | -------------------- | ------ |
-| Rspack CLI 2.4.0-rc.0 | 1652ms             | 1185ms               | 100ms  |
-| Rsbuild 2.4.0-rc.0    | 1226ms🥇           | 1154ms🥉             | 82ms🥉 |
-| Vite 8.4.4            | 6517ms             | 6807ms               | 140ms  |
-| webpack 5.114.0       | 7485ms             | 6680ms               | 425ms  |
-| Farm 1.7.11           | 2246ms             | 1247ms               | 138ms  |
-| Parcel 3.0.0-alpha.5  | 1469ms🥈           | 895ms🥈              | 177ms  |
-| Utoo 1.6.22           | 4464ms             | 1305ms               | 81ms🥈 |
-| Bun 1.5.0             | 1572ms🥉           | 815ms🥇              | 7ms🥇  |
+| Name                 | Startup (no cache) | Startup (with cache) | HMR    |
+| -------------------- | ------------------ | -------------------- | ------ |
+| Rspack CLI 2.4.0     | 821ms🥉            | 752ms                | 77ms🥉 |
+| Rsbuild 2.4.0        | 964ms              | 713ms🥉              | 72ms🥈 |
+| Vite 8.4.6           | 3121ms             | 3066ms               | 147ms  |
+| webpack 5.114.5      | 6399ms             | 3799ms               | 259ms  |
+| Farm 2.0.2           | 1384ms             | 961ms                | 254ms  |
+| Parcel 3.0.0-alpha.5 | 728ms🥇            | 651ms🥈              | 182ms  |
+| Utoo 1.6.26          | 2603ms             | 1172ms               | 81ms   |
+| Bun 1.5.0            | 792ms🥈            | 614ms🥇              | 10ms🥇 |
 
 Build metrics:
 
-| Name                  | Build (no cache) | Build (with cache) | Output size | Gzipped size |
-| --------------------- | ---------------- | ------------------ | ----------- | ------------ |
-| Rspack CLI 2.4.0-rc.0 | 680ms            | 284ms🥈            | 829.7kB🥉   | 228.6kB🥉    |
-| Rsbuild 2.4.0-rc.0    | 799ms            | 400ms🥉            | 830.0kB     | 221.6kB🥇    |
-| Vite 8.4.4            | 637ms🥉          | 655ms              | 809.4kB🥇   | 225.4kB🥈    |
-| webpack 5.114.0       | 5735ms           | 2241ms             | 847.6kB     | 230.4kB      |
-| Farm 1.7.11           | 2684ms           | 1988ms             | 1095.7kB    | 269.3kB      |
-| Parcel 3.0.0-alpha.5  | 415ms🥈          | 468ms              | 1069.5kB    | 249.4kB      |
-| Utoo 1.6.22           | 2696ms           | 465ms              | 868.4kB     | 244.3kB      |
-| Bun 1.5.0             | 238ms🥇          | 225ms🥇            | 822.9kB🥈   | 240.7kB      |
+| Name                 | Build (no cache) | Build (with cache) | Output size | Gzipped size |
+| -------------------- | ---------------- | ------------------ | ----------- | ------------ |
+| Rspack CLI 2.4.0     | 497ms            | 241ms🥈            | 829.7kB🥉   | 228.6kB🥉    |
+| Rsbuild 2.4.0        | 441ms            | 298ms              | 829.9kB     | 221.6kB🥇    |
+| Vite 8.4.6           | 420ms🥉          | 391ms              | 808.2kB🥇   | 225.1kB🥈    |
+| webpack 5.114.5      | 3545ms           | 1322ms             | 830.5kB     | 230.1kB      |
+| Farm 2.0.2           | 1436ms           | 1393ms             | 992.9kB     | 254.2kB      |
+| Parcel 3.0.0-alpha.5 | 267ms🥈          | 273ms🥉            | 1069.5kB    | 249.4kB      |
+| Utoo 1.6.26          | 1750ms           | 335ms              | 868.4kB     | 244.3kB      |
+| Bun 1.5.0            | 199ms🥇          | 196ms🥇            | 822.9kB🥈   | 240.7kB      |
 
 Dev memory (MiB):
 
-| Name                  | Steady (no cache) | Steady (with cache) | Peak (no cache) | Peak (with cache) |
-| --------------------- | ----------------- | ------------------- | --------------- | ----------------- |
-| Rspack CLI 2.4.0-rc.0 | 208.8             | 207.9               | 212.9           | 212.3             |
-| Rsbuild 2.4.0-rc.0    | 199.3             | 188.6               | 199.3🥉         | 190.6             |
-| Vite 8.4.4            | 110.8             | 102.7🥉             | 313.1           | 274.3             |
-| webpack 5.114.0       | 647.4             | 616.5               | 731.4           | 732.8             |
-| Farm 1.7.11           | 257.9             | 202.4               | 377.2           | 307.6             |
-| Parcel 3.0.0-alpha.5  | 60.0🥇            | 61.4🥇              | 69.4🥇          | 70.9🥇            |
-| Utoo 1.6.22           | 108.0🥉           | 164.0               | 359.7           | 175.3🥉           |
-| Bun 1.5.0             | 64.0🥈            | 64.2🥈              | 144.4🥈         | 144.7🥈           |
+| Name                 | Steady (no cache) | Steady (with cache) | Peak (no cache) | Peak (with cache) |
+| -------------------- | ----------------- | ------------------- | --------------- | ----------------- |
+| Rspack CLI 2.4.0     | 230.4             | 192.5               | 232.3           | 195.1             |
+| Rsbuild 2.4.0        | 189.0             | 181.9               | 189.0🥉         | 184.3🥉           |
+| Vite 8.4.6           | 104.4🥉           | 101.7🥉             | 320.5           | 271.1             |
+| webpack 5.114.5      | 628.2             | 651.0               | 735.6           | 711.7             |
+| Farm 2.0.2           | 336.6             | 307.2               | 414.9           | 389.8             |
+| Parcel 3.0.0-alpha.5 | 59.6🥇            | 56.0🥇              | 70.9🥇          | 66.8🥇            |
+| Utoo 1.6.26          | 109.3             | 166.0               | 366.3           | 187.9             |
+| Bun 1.5.0            | 63.9🥈            | 64.0🥈              | 143.9🥈         | 144.1🥈           |
 
 Build memory (MiB):
 
-| Name                  | Peak (no cache) | Peak (with cache) |
-| --------------------- | --------------- | ----------------- |
-| Rspack CLI 2.4.0-rc.0 | 150.5🥉         | 102.2🥈           |
-| Rsbuild 2.4.0-rc.0    | 152.5           | 122.8             |
-| Vite 8.4.4            | 190.0           | 192.4             |
-| webpack 5.114.0       | 571.8           | 391.5             |
-| Farm 1.7.11           | 285.3           | 257.4             |
-| Parcel 3.0.0-alpha.5  | 69.0🥇          | 68.9🥇            |
-| Utoo 1.6.22           | 303.3           | 122.9             |
-| Bun 1.5.0             | 109.0🥈         | 102.9🥉           |
+| Name                 | Peak (no cache) | Peak (with cache) |
+| -------------------- | --------------- | ----------------- |
+| Rspack CLI 2.4.0     | 150.8           | 84.3🥈            |
+| Rsbuild 2.4.0        | 145.0🥉         | 115.3             |
+| Vite 8.4.6           | 158.9           | 164.7             |
+| webpack 5.114.5      | 571.7           | 381.2             |
+| Farm 2.0.2           | 245.7           | 231.4             |
+| Parcel 3.0.0-alpha.5 | 68.6🥇          | 68.8🥇            |
+| Utoo 1.6.26          | 303.4           | 121.6             |
+| Bun 1.5.0            | 90.5🥈          | 97.3🥉            |
 
 </details>
 
@@ -172,51 +172,51 @@ CASE=react-5k pnpm benchmark
 
 Development metrics:
 
-| Name                  | Startup (no cache) | Startup (with cache) | HMR    |
-| --------------------- | ------------------ | -------------------- | ------ |
-| Rspack CLI 2.4.0-rc.0 | 938ms🥈            | 706ms🥉              | 71ms🥈 |
-| Rsbuild 2.4.0-rc.0    | 923ms🥇            | 620ms🥈              | 66ms🥇 |
-| Vite 8.4.4            | 4337ms             | 3309ms               | 140ms  |
-| webpack 5.114.0       | 10848ms            | 7220ms               | 1084ms |
-| Farm 1.7.11           | 1309ms             | 619ms🥇              | 119ms  |
-| Parcel 3.0.0-alpha.5  | 1270ms🥉           | 1853ms               | 193ms  |
-| Utoo 1.6.22           | 2330ms             | 1026ms               | 86ms🥉 |
+| Name                 | Startup (no cache) | Startup (with cache) | HMR    |
+| -------------------- | ------------------ | -------------------- | ------ |
+| Rspack CLI 2.4.0     | 1476ms🥈           | 1012ms🥉             | 61ms🥇 |
+| Rsbuild 2.4.0        | 926ms🥇            | 691ms🥇              | 62ms🥈 |
+| Vite 8.4.6           | 4244ms             | 3250ms               | 126ms  |
+| webpack 5.114.5      | 12363ms            | 8985ms               | 533ms  |
+| Farm 2.0.2           | 1789ms             | 1255ms               | 269ms  |
+| Parcel 3.0.0-alpha.5 | 1501ms🥉           | 1097ms               | 191ms  |
+| Utoo 1.6.26          | 2626ms             | 878ms🥈              | 92ms🥉 |
 
 Build metrics:
 
-| Name                  | Build (no cache) | Build (with cache) | Output size | Gzipped size |
-| --------------------- | ---------------- | ------------------ | ----------- | ------------ |
-| Rspack CLI 2.4.0-rc.0 | 1167ms🥉         | 555ms🥇            | 2642.1kB    | 678.4kB🥈    |
-| Rsbuild 2.4.0-rc.0    | 1350ms           | 695ms              | 2584.6kB🥉  | 676.3kB🥇    |
-| Vite 8.4.4            | 1128ms🥈         | 907ms              | 2490.3kB🥇  | 689.7kB      |
-| webpack 5.114.0       | 10569ms          | 3373ms             | 2711.8kB    | 682.5kB🥉    |
-| Farm 1.7.11           | 5303ms           | 2043ms             | 3460.2kB    | 812.3kB      |
-| Parcel 3.0.0-alpha.5  | 771ms🥇          | 608ms🥈            | 3560.4kB    | 790.2kB      |
-| Utoo 1.6.22           | 7378ms           | 690ms🥉            | 2550.8kB🥈  | 700.2kB      |
+| Name                 | Build (no cache) | Build (with cache) | Output size | Gzipped size |
+| -------------------- | ---------------- | ------------------ | ----------- | ------------ |
+| Rspack CLI 2.4.0     | 1755ms           | 794ms🥉            | 2642.1kB    | 678.4kB🥈    |
+| Rsbuild 2.4.0        | 1177ms🥈         | 643ms🥇            | 2584.6kB🥉  | 676.3kB🥇    |
+| Vite 8.4.6           | 1208ms🥉         | 1006ms             | 2489.7kB🥇  | 689.6kB      |
+| webpack 5.114.5      | 12029ms          | 3288ms             | 2656.5kB    | 681.4kB🥉    |
+| Farm 2.0.2           | 6456ms           | 5124ms             | 3137.3kB    | 759.8kB      |
+| Parcel 3.0.0-alpha.5 | 782ms🥇          | 669ms🥈            | 3560.4kB    | 790.2kB      |
+| Utoo 1.6.26          | 8350ms           | 873ms              | 2550.8kB🥈  | 700.2kB      |
 
 Dev memory (MiB):
 
-| Name                  | Steady (no cache) | Steady (with cache) | Peak (no cache) | Peak (with cache) |
-| --------------------- | ----------------- | ------------------- | --------------- | ----------------- |
-| Rspack CLI 2.4.0-rc.0 | 182.1             | 167.5               | 185.7🥉         | 170.6             |
-| Rsbuild 2.4.0-rc.0    | 163.4             | 157.6               | 166.0🥈         | 157.9🥈           |
-| Vite 8.4.4            | 103.1🥈           | 91.0🥇              | 635.1           | 240.5             |
-| webpack 5.114.0       | 1031.9            | 1597.4              | 1864.1          | 1692.7            |
-| Farm 1.7.11           | 232.2             | 199.3               | 349.5           | 321.6             |
-| Parcel 3.0.0-alpha.5  | 107.0🥉           | 103.5🥈             | 107.3🥇         | 107.9🥇           |
-| Utoo 1.6.22           | 93.2🥇            | 143.9🥉             | 285.8           | 161.2🥉           |
+| Name                 | Steady (no cache) | Steady (with cache) | Peak (no cache) | Peak (with cache) |
+| -------------------- | ----------------- | ------------------- | --------------- | ----------------- |
+| Rspack CLI 2.4.0     | 174.0             | 163.1               | 174.0🥉         | 165.1             |
+| Rsbuild 2.4.0        | 157.0             | 149.2               | 157.2🥈         | 149.2🥈           |
+| Vite 8.4.6           | 104.5🥉           | 87.2🥇              | 555.8           | 232.6             |
+| webpack 5.114.5      | 1658.8            | 1288.8              | 1736.1          | 1525.8            |
+| Farm 2.0.2           | 276.8             | 252.8               | 331.1           | 316.7             |
+| Parcel 3.0.0-alpha.5 | 99.4🥈            | 108.1🥈             | 108.0🥇         | 108.1🥇           |
+| Utoo 1.6.26          | 95.9🥇            | 147.2🥉             | 294.8           | 164.4🥉           |
 
 Build memory (MiB):
 
-| Name                  | Peak (no cache) | Peak (with cache) |
-| --------------------- | --------------- | ----------------- |
-| Rspack CLI 2.4.0-rc.0 | 316.5🥈         | 266.5🥉           |
-| Rsbuild 2.4.0-rc.0    | 317.3🥉         | 278.0             |
-| Vite 8.4.4            | 428.5           | 434.5             |
-| webpack 5.114.0       | 1144.0          | 805.8             |
-| Farm 1.7.11           | 429.2           | 380.6             |
-| Parcel 3.0.0-alpha.5  | 159.4🥇         | 158.6🥇           |
-| Utoo 1.6.22           | 761.4           | 227.9🥈           |
+| Name                 | Peak (no cache) | Peak (with cache) |
+| -------------------- | --------------- | ----------------- |
+| Rspack CLI 2.4.0     | 293.7🥈         | 251.3🥉           |
+| Rsbuild 2.4.0        | 298.3🥉         | 261.7             |
+| Vite 8.4.6           | 328.0           | 326.7             |
+| webpack 5.114.5      | 1124.0          | 784.9             |
+| Farm 2.0.2           | 522.2           | 511.7             |
+| Parcel 3.0.0-alpha.5 | 158.5🥇         | 161.4🥇           |
+| Utoo 1.6.26          | 763.6           | 228.1🥈           |
 
 </details>
 
@@ -242,47 +242,51 @@ CASE=react-10k pnpm benchmark
 
 Development metrics:
 
-| Name                  | Startup (no cache) | Startup (with cache) | HMR    |
-| --------------------- | ------------------ | -------------------- | ------ |
-| Rspack CLI 2.4.0-rc.0 | 1135ms🥇           | 919ms🥇              | 86ms🥈 |
-| Rsbuild 2.4.0-rc.0    | 1285ms🥈           | 960ms🥈              | 72ms🥇 |
-| Vite 8.4.4            | 6746ms             | 4592ms               | 134ms  |
-| webpack 5.114.0       | 18690ms            | 14202ms              | 2219ms |
-| Parcel 3.0.0-alpha.5  | 1743ms🥉           | 2029ms               | 182ms  |
-| Utoo 1.6.22           | 3319ms             | 1308ms🥉             | 86ms🥉 |
+| Name                 | Startup (no cache) | Startup (with cache) | HMR    |
+| -------------------- | ------------------ | -------------------- | ------ |
+| Rspack CLI 2.4.0     | 1025ms🥈           | 893ms🥈              | 77ms🥈 |
+| Rsbuild 2.4.0        | 986ms🥇            | 712ms🥇              | 65ms🥇 |
+| Vite 8.4.6           | 5525ms             | 4019ms               | 133ms  |
+| webpack 5.114.5      | 16384ms            | 14594ms              | 1091ms |
+| Farm 2.0.2           | 2618ms             | 1280ms               | 264ms  |
+| Parcel 3.0.0-alpha.5 | 1649ms🥉           | 1430ms               | 188ms  |
+| Utoo 1.6.26          | 2301ms             | 1166ms🥉             | 88ms🥉 |
 
 Build metrics:
 
-| Name                  | Build (no cache) | Build (with cache) | Output size | Gzipped size |
-| --------------------- | ---------------- | ------------------ | ----------- | ------------ |
-| Rspack CLI 2.4.0-rc.0 | 2110ms           | 1223ms🥉           | 5479.1kB    | 1345.3kB🥈   |
-| Rsbuild 2.4.0-rc.0    | 2059ms🥉         | 1103ms🥇           | 5339.4kB🥉  | 1338.1kB🥇   |
-| Vite 8.4.4            | 1824ms🥈         | 1505ms             | 5125.9kB🥇  | 1400.4kB     |
-| webpack 5.114.0       | 19220ms          | 5581ms             | 5639.5kB    | 1361.5kB🥉   |
-| Parcel 3.0.0-alpha.5  | 1156ms🥇         | 1181ms🥈           | 6800.3kB    | 1454.8kB     |
-| Utoo 1.6.22           | 14502ms          | 1410ms             | 5237.0kB🥈  | 1411.3kB     |
+| Name                 | Build (no cache) | Build (with cache) | Output size | Gzipped size |
+| -------------------- | ---------------- | ------------------ | ----------- | ------------ |
+| Rspack CLI 2.4.0     | 1769ms🥉         | 817ms🥇            | 5479.0kB    | 1345.3kB🥈   |
+| Rsbuild 2.4.0        | 2270ms           | 822ms🥈            | 5339.4kB🥉  | 1338.1kB🥇   |
+| Vite 8.4.6           | 1734ms🥈         | 1460ms             | 5125.4kB🥇  | 1399.9kB     |
+| webpack 5.114.5      | 15940ms          | 4612ms             | 5524.2kB    | 1359.4kB🥉   |
+| Farm 2.0.2           | 10570ms          | 8240ms             | 6712.3kB    | 1550.0kB     |
+| Parcel 3.0.0-alpha.5 | 1043ms🥇         | 975ms🥉            | 6800.3kB    | 1454.8kB     |
+| Utoo 1.6.26          | 12519ms          | 1319ms             | 5237.0kB🥈  | 1411.3kB     |
 
 Dev memory (MiB):
 
-| Name                  | Steady (no cache) | Steady (with cache) | Peak (no cache) | Peak (with cache) |
-| --------------------- | ----------------- | ------------------- | --------------- | ----------------- |
-| Rspack CLI 2.4.0-rc.0 | 212.4             | 211.9               | 212.4🥉         | 212.0             |
-| Rsbuild 2.4.0-rc.0    | 194.5             | 191.3               | 195.1🥈         | 195.9🥉           |
-| Vite 8.4.4            | 110.3🥈           | 103.4🥇             | 1036.3          | 296.1             |
-| webpack 5.114.0       | 2490.0            | 2184.9              | 2922.7          | 2324.5            |
-| Parcel 3.0.0-alpha.5  | 162.5🥉           | 160.9🥈             | 168.4🥇         | 170.4🥇           |
-| Utoo 1.6.22           | 108.1🥇           | 162.8🥉             | 372.6           | 184.1🥈           |
+| Name                 | Steady (no cache) | Steady (with cache) | Peak (no cache) | Peak (with cache) |
+| -------------------- | ----------------- | ------------------- | --------------- | ----------------- |
+| Rspack CLI 2.4.0     | 200.7             | 198.6               | 204.7🥉         | 198.6             |
+| Rsbuild 2.4.0        | 189.1             | 185.5               | 189.1🥈         | 185.5🥈           |
+| Vite 8.4.6           | 122.3🥈           | 101.1🥇             | 882.3           | 281.1             |
+| webpack 5.114.5      | 2464.4            | 2111.8              | 2793.4          | 2228.9            |
+| Farm 2.0.2           | 354.1             | 320.3               | 412.7           | 386.2             |
+| Parcel 3.0.0-alpha.5 | 167.8🥉           | 161.9🥈             | 174.4🥇         | 168.4🥇           |
+| Utoo 1.6.26          | 113.2🥇           | 165.5🥉             | 373.6           | 188.2🥉           |
 
 Build memory (MiB):
 
-| Name                  | Peak (no cache) | Peak (with cache) |
-| --------------------- | --------------- | ----------------- |
-| Rspack CLI 2.4.0-rc.0 | 560.0🥈         | 481.4🥉           |
-| Rsbuild 2.4.0-rc.0    | 570.1🥉         | 485.3             |
-| Vite 8.4.4            | 738.6           | 738.4             |
-| webpack 5.114.0       | 1929.5          | 1176.6            |
-| Parcel 3.0.0-alpha.5  | 289.7🥇         | 284.9🥇           |
-| Utoo 1.6.22           | 1321.3          | 361.2🥈           |
+| Name                 | Peak (no cache) | Peak (with cache) |
+| -------------------- | --------------- | ----------------- |
+| Rspack CLI 2.4.0     | 522.9🥈         | 458.7🥉           |
+| Rsbuild 2.4.0        | 531.6🥉         | 464.7             |
+| Vite 8.4.6           | 538.3           | 543.1             |
+| webpack 5.114.5      | 1758.5          | 1155.1            |
+| Farm 2.0.2           | 983.0           | 942.8             |
+| Parcel 3.0.0-alpha.5 | 284.6🥇         | 289.4🥇           |
+| Utoo 1.6.26          | 1348.8          | 357.5🥈           |
 
 </details>
 
@@ -310,27 +314,27 @@ CASE=ui-components pnpm benchmark
 
 Build metrics:
 
-| Name                  | Build (no cache) | Build (with cache) | Output size | Gzipped size |
-| --------------------- | ---------------- | ------------------ | ----------- | ------------ |
-| Rspack CLI 2.4.0-rc.0 | 4392ms🥇         | 1314ms🥇           | 4985.3kB🥇  | 1453.4kB🥇   |
-| Rsbuild 2.4.0-rc.0    | 4598ms🥈         | 1503ms🥉           | 4985.8kB🥈  | 1453.6kB🥈   |
-| Vite 8.4.4            | 4962ms🥉         | 4724ms             | 4992.1kB🥉  | 1458.4kB     |
-| webpack 5.114.0       | 23639ms          | 5968ms             | 5011.8kB    | 1457.0kB🥉   |
-| esbuild 0.28.2        | 7354ms           | 7680ms             | 6299.2kB    | 1829.1kB     |
-| Farm 1.7.11           | 23480ms          | 6976ms             | 8655.4kB    | 2956.3kB     |
-| Utoo 1.6.22           | 15281ms          | 1382ms🥈           | 5065.2kB    | 1480.6kB     |
+| Name             | Build (no cache) | Build (with cache) | Output size | Gzipped size |
+| ---------------- | ---------------- | ------------------ | ----------- | ------------ |
+| Rspack CLI 2.4.0 | 4064ms🥇         | 1078ms🥈           | 4996.3kB🥈  | 1456.3kB🥈   |
+| Rsbuild 2.4.0    | 4728ms🥉         | 1423ms🥉           | 4996.8kB🥉  | 1456.5kB🥉   |
+| Vite 8.4.6       | 4334ms🥈         | 5291ms             | 4986.9kB🥇  | 1454.6kB🥇   |
+| webpack 5.114.5  | 22476ms          | 5472ms             | 5022.7kB    | 1460.0kB     |
+| esbuild 0.28.2   | 7420ms           | 6820ms             | 6310.3kB    | 1832.4kB     |
+| Farm 2.0.2       | 31250ms          | 16392ms            | 7246.7kB    | 2210.1kB     |
+| Utoo 1.6.26      | 13173ms          | 1041ms🥇           | 5076.2kB    | 1483.3kB     |
 
 Build memory (MiB):
 
-| Name                  | Peak (no cache) | Peak (with cache) |
-| --------------------- | --------------- | ----------------- |
-| Rspack CLI 2.4.0-rc.0 | 619.2🥈         | 376.9🥈           |
-| Rsbuild 2.4.0-rc.0    | 606.5🥇         | 384.4🥉           |
-| Vite 8.4.4            | 1410.8          | 1402.2            |
-| webpack 5.114.0       | 1649.2          | 850.2             |
-| esbuild 0.28.2        | 1340.1          | 1408.0            |
-| Farm 1.7.11           | 1646.8          | 1421.7            |
-| Utoo 1.6.22           | 864.1🥉         | 241.7🥇           |
+| Name             | Peak (no cache) | Peak (with cache) |
+| ---------------- | --------------- | ----------------- |
+| Rspack CLI 2.4.0 | 584.5🥇         | 350.2🥈           |
+| Rsbuild 2.4.0    | 623.2🥈         | 378.2🥉           |
+| Vite 8.4.6       | 913.8🥉         | 915.3             |
+| webpack 5.114.5  | 1518.7          | 888.8             |
+| esbuild 0.28.2   | 1355.3          | 1426.0            |
+| Farm 2.0.2       | 3160.1          | 2058.3            |
+| Utoo 1.6.26      | 919.8           | 243.5🥇           |
 
 </details>
 
@@ -390,33 +394,31 @@ CASE=popular-libs pnpm benchmark
 
 Build metrics:
 
-| Name                  | Build (no cache) | Build (with cache) | Output size | Gzipped size |
-| --------------------- | ---------------- | ------------------ | ----------- | ------------ |
-| Rspack CLI 2.4.0-rc.0 | 1302ms           | 226ms🥇            | 1843.4kB    | 561.7kB🥈    |
-| Rsbuild 2.4.0-rc.0    | 1646ms           | 345ms🥈            | 1843.1kB🥉  | 561.7kB🥉    |
-| Vite 8.4.4            | 873ms🥉          | 848ms              | 1843.9kB    | 565.0kB      |
-| Rollup 4.71.1         | 9326ms           | 8319ms             | 1792.4kB🥇  | 551.4kB🥇    |
-| Rolldown 1.5.1        | 798ms🥈          | 780ms              | 1873.5kB    | 567.8kB      |
-| webpack 5.114.0       | 6112ms           | 1385ms             | 1832.4kB🥈  | 561.8kB      |
-| esbuild 0.28.2        | 957ms            | 715ms              | 2175.2kB    | 640.6kB      |
-| Farm 1.7.11           | 6709ms           | 1369ms             | 2356.6kB    | 791.9kB      |
-| Utoo 1.6.22           | 3951ms           | 375ms🥉            | 1917.7kB    | 589.8kB      |
-| Parcel 3.0.0-alpha.5  | 750ms🥇          | 469ms              | 2486.5kB    | 716.2kB      |
+| Name                 | Build (no cache) | Build (with cache) | Output size | Gzipped size |
+| -------------------- | ---------------- | ------------------ | ----------- | ------------ |
+| Rspack CLI 2.4.0     | 1377ms           | 227ms🥇            | 1843.8kB🥉  | 565.9kB🥉    |
+| Rsbuild 2.4.0        | 1459ms           | 408ms🥉            | 1843.5kB🥈  | 565.8kB🥈    |
+| Vite 8.4.6           | 1134ms           | 909ms              | 1852.4kB    | 568.3kB      |
+| Rollup 4.71.1        | 8569ms           | 8539ms             | 1809.5kB🥇  | 556.9kB🥇    |
+| Rolldown 1.6.0       | 830ms🥈          | 746ms              | 1882.1kB    | 571.4kB      |
+| webpack 5.114.5      | 6039ms           | 1445ms             | 1850.1kB    | 567.5kB      |
+| esbuild 0.28.2       | 1119ms🥉         | 992ms              | 2195.5kB    | 646.9kB      |
+| Utoo 1.6.26          | 3847ms           | 338ms🥈            | 1934.7kB    | 594.9kB      |
+| Parcel 3.0.0-alpha.5 | 681ms🥇          | 548ms              | 2503.6kB    | 722.1kB      |
 
 Build memory (MiB):
 
-| Name                  | Peak (no cache) | Peak (with cache) |
-| --------------------- | --------------- | ----------------- |
-| Rspack CLI 2.4.0-rc.0 | 289.3🥈         | 115.3🥇           |
-| Rsbuild 2.4.0-rc.0    | 295.0🥉         | 136.4🥉           |
-| Vite 8.4.4            | 440.4           | 442.6             |
-| Rollup 4.71.1         | 1139.4          | 1163.7            |
-| Rolldown 1.5.1        | 405.9           | 416.5             |
-| webpack 5.114.0       | 771.8           | 386.2             |
-| esbuild 0.28.2        | 443.9           | 405.1             |
-| Farm 1.7.11           | 585.1           | 509.9             |
-| Utoo 1.6.22           | 383.5           | 116.7🥈           |
-| Parcel 3.0.0-alpha.5  | 190.0🥇         | 190.6             |
+| Name                 | Peak (no cache) | Peak (with cache) |
+| -------------------- | --------------- | ----------------- |
+| Rspack CLI 2.4.0     | 271.9🥈         | 105.2🥇           |
+| Rsbuild 2.4.0        | 288.7🥉         | 131.8🥉           |
+| Vite 8.4.6           | 379.6           | 380.7             |
+| Rollup 4.71.1        | 1109.7          | 1161.8            |
+| Rolldown 1.6.0       | 350.1           | 354.6             |
+| webpack 5.114.5      | 705.8           | 391.3             |
+| esbuild 0.28.2       | 446.6           | 405.6             |
+| Utoo 1.6.26          | 377.6           | 117.8🥈           |
+| Parcel 3.0.0-alpha.5 | 189.8🥇         | 191.8             |
 
 </details>
 
