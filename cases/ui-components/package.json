@@ -39,7 +39,7 @@
     "styled-components": "^6.7.0",
     "vant": "^4.10.2",
     "vue": "^3.5.48",
-    "vuetify": "^4.4.2"
+    "vuetify": "^4.4.3"
   },
   "browserslist": "Chrome >= 93"
 }
