@@ -282,8 +282,8 @@ importers:
         specifier: ^5.16.3
         version: 5.16.3(@swc/core@1.16.32(@swc/helpers@0.5.23))(cssnano@5.1.15(postcss@8.5.35))(csso@4.2.0)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(svgo@2.8.2)(webpack@5.114.5)
       parcel:
-        specifier: 3.0.0-alpha.5
-        version: 3.0.0-alpha.5
+        specifier: 3.0.0-alpha.6
+        version: 3.0.0-alpha.6
       picocolors:
         specifier: ^1.1.1
         version: 1.1.1
@@ -417,8 +417,8 @@ importers:
         specifier: ^4.18.1
         version: 4.18.1
       lucide-react:
-        specifier: ^1.96.0
-        version: 1.96.0(@types/react@19.3.4)(react@19.3.1)
+        specifier: ^1.97.0
+        version: 1.97.0(@types/react@19.3.4)(react@19.3.1)
       mitt:
         specifier: ^3.0.1
         version: 3.0.1
@@ -462,8 +462,8 @@ importers:
         specifier: ^1.9.21
         version: 1.9.21
       swiper:
-        specifier: ^14.5.0
-        version: 14.5.0
+        specifier: ^14.6.0
+        version: 14.6.0
       swr:
         specifier: ^2.5.1
         version: 2.5.1(react@19.3.1)
@@ -576,8 +576,8 @@ importers:
         specifier: 9.3.8
         version: 9.3.8(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@tanstack/react-virtual':
-        specifier: 3.15.5
-        version: 3.15.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 3.15.6
+        version: 3.15.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       axios:
         specifier: 1.23.0
         version: 1.23.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
@@ -615,8 +615,8 @@ importers:
         specifier: 4.18.1
         version: 4.18.1
       lucide-react:
-        specifier: 1.96.0
-        version: 1.96.0(@types/react@19.3.4)(react@19.3.1)
+        specifier: 1.97.0
+        version: 1.97.0(@types/react@19.3.4)(react@19.3.1)
       mitt:
         specifier: 3.0.1
         version: 3.0.1
@@ -754,8 +754,8 @@ importers:
         specifier: ^3.5.48
         version: 3.5.48(typescript@7.1.2)
       vuetify:
-        specifier: ^4.4.2
-        version: 4.4.2(@ant-design/colors@8.0.1)(@floating-ui/dom@1.8.1)(@vue/devtools-api@8.2.1)(typescript@7.1.2)(vue-i18n@11.7.3(vue@3.5.48(typescript@7.1.2)))(vue@3.5.48(typescript@7.1.2))
+        specifier: ^4.4.3
+        version: 4.4.3(@ant-design/colors@8.0.1)(@floating-ui/dom@1.8.1)(@vue/devtools-api@8.2.1)(typescript@7.1.2)(vue-i18n@11.7.3(vue@3.5.48(typescript@7.1.2)))(vue@3.5.48(typescript@7.1.2))
 
 packages:
 
@@ -2070,47 +2070,47 @@ packages:
   '@pandacss/is-valid-prop@1.8.1':
     resolution: {integrity: sha512-gf2HTBCOboc65Jlb9swAjbffXSIv+A4vzSQ9iHyTCDLMcXTHYjPOQNliI36WkuQgR0pNXggBbQXGNaT9wKcrAw==}
 
-  '@parcel/parcel3-darwin-arm64@3.0.0-alpha.5':
-    resolution: {integrity: sha512-uJ7obUu/oDHZTSdJSH7u2ntxyHSxyqbnjeLaG4TxeDrwDcOPPx9aGyoyzFGZ9ngAPw0mHuzxF0TTfZIJ5rKDlg==}
+  '@parcel/parcel3-darwin-arm64@3.0.0-alpha.6':
+    resolution: {integrity: sha512-2kQxeW1lj+P0rL9WLLThscW+AYEQNRDS0D8pSriWt9m7HuvHIavO31dxhWXqfmF0xQMp5/G68UGrLFzKh44S7A==}
     cpu: [arm64]
     os: [darwin]
 
-  '@parcel/parcel3-darwin-x64@3.0.0-alpha.5':
-    resolution: {integrity: sha512-OgQq2ZSPCrY7SyxUJobvSkvtFQkyR0frbfVDIfGeJpIas4Olp2+eeZr//t3XFNahdHMywvv01tcfv1U4rBNuyA==}
+  '@parcel/parcel3-darwin-x64@3.0.0-alpha.6':
+    resolution: {integrity: sha512-1FrRWtKxaZ5MGYcBF5HHmrt/HhYXI9NmXj2UMYMqCsKHSm9x9pqQCkLQiDse1grnUGCl9VAuOOXHzUa00FuMxA==}
     cpu: [x64]
     os: [darwin]
 
-  '@parcel/parcel3-linux-arm64-musl@3.0.0-alpha.5':
-    resolution: {integrity: sha512-y11+qbyLm6yFVib3ILR5KQp89Lq1/EWTxldLF+xd8rqiF0FstbtmiO0oqbPPj5iRGxkTvA5e/041HDdrFRuiqA==}
+  '@parcel/parcel3-linux-arm64-musl@3.0.0-alpha.6':
+    resolution: {integrity: sha512-as2oUV7lP8OhGkr3xM3wmPTdUAtPsIsO0ZSdqmThcR0A1qZILAzV8ypEuQqAkRRVZFB80bzKHyvhd7odGWTrFw==}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
 
-  '@parcel/parcel3-linux-arm64@3.0.0-alpha.5':
-    resolution: {integrity: sha512-9pqJjRz66Borcs5CCuNYx/QgytehEaoJh8+TBNce5Umhev/nqyKmAoLHA/pz1c7TPpjaqNx9/68ABTz+LX/Zww==}
+  '@parcel/parcel3-linux-arm64@3.0.0-alpha.6':
+    resolution: {integrity: sha512-bOIbpXzLOpRPJU8huNDEveBEbohZHcN6FtWpSdxkubEEVU1nzsvEPNd7VzKSGDfs3LnKVlRrg9ZJSYVAAPh+eA==}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@parcel/parcel3-linux-x64-musl@3.0.0-alpha.5':
-    resolution: {integrity: sha512-SfKVOfhL9WmrEccJGRpDL7dEZWHO1LmicE0NFYE+RqvJrUJaLPhgagbA9l61VZKmQo9OUdChNVtSG6BM5d6WNQ==}
+  '@parcel/parcel3-linux-x64-musl@3.0.0-alpha.6':
+    resolution: {integrity: sha512-EbtrHcJ+Kkwty4pVYZjDV3ujsvPnScstRU0PHaBMSEm9Gf9VF7FtGnSIspPeSj22Ph3MjNYjQSkuHW/MM0MPLQ==}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  '@parcel/parcel3-linux-x64@3.0.0-alpha.5':
-    resolution: {integrity: sha512-Af6+oKEX8KKhtxtszXnFcrlO0vSiab2lv9q5Mi1EVekOZYPdyaPZh6d3k31jI2n0C/nOOsQTj4Hg66f22ESNCw==}
+  '@parcel/parcel3-linux-x64@3.0.0-alpha.6':
+    resolution: {integrity: sha512-0hpR/qGBlfBVHOdm3ezHiuqJHFu6PtxLsXzfrzth/FNF/koTXN7DA0bM7nv6+WfNs9hgB0C9CS5fXEflOrW9iQ==}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@parcel/parcel3-win32-arm64@3.0.0-alpha.5':
-    resolution: {integrity: sha512-66W7HR51MKfHmTa9PKATbA651CE0SuO12PDI4LUx4BJ2Qz7gyVgSJpxB0HdDcUYpvIGuz8YF04kRQ6DBE/swrQ==}
+  '@parcel/parcel3-win32-arm64@3.0.0-alpha.6':
+    resolution: {integrity: sha512-A2nXBeywFCSCLes1GnDSerJO5OFdylMJ3t/GlQUnHLmiprn+iFCpiZLyqSReHW/mlKqXoakCtHvaX7UnsQ/oAA==}
     cpu: [arm64]
     os: [win32]
 
-  '@parcel/parcel3-win32-x64@3.0.0-alpha.5':
-    resolution: {integrity: sha512-7oul5Kxf2JbB90O2znQXEi7aSKvy281bPTOcbo9imNffO4s0T9hbChlUqya7zewK67j87qq8dM3Nkpiu8fSzmg==}
+  '@parcel/parcel3-win32-x64@3.0.0-alpha.6':
+    resolution: {integrity: sha512-Zo7j+QE09341GJyyOi23fGWQqQUWvHoHYpGDVRoqgyoiK1C7ApU54bOcNCKZMG44F21skdugQHQhi2L0NpfJ8w==}
     cpu: [x64]
     os: [win32]
 
@@ -4707,8 +4707,8 @@ packages:
     peerDependencies:
       react: '>=18'
 
-  '@tanstack/react-virtual@3.15.5':
-    resolution: {integrity: sha512-MA5ddFZ8Ln6A5cx8s/mfqZ9+/4vAk5iS5jXf4JgcjXzzGddENpjcCFKe775VdXI6uEyLiB5u4L9Ot//ELtneIg==}
+  '@tanstack/react-virtual@3.15.6':
+    resolution: {integrity: sha512-QyOj0H7GUP2pgn6YkJE0Vp9l3h0FI6pK7Tt+RyGpp4Ec9T/7V7deRXe64H6qQ7q78vhf8ErhprVQAjMP0TYeIQ==}
     peerDependencies:
       react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
       react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
@@ -4730,8 +4730,8 @@ packages:
   '@tanstack/virtual-core@3.13.23':
     resolution: {integrity: sha512-zSz2Z2HNyLjCplANTDyl3BcdQJc2k1+yyFoKhNRmCr7V7dY8o8q5m8uFTI1/Pg1kL+Hgrz6u3Xo6eFUB7l66cg==}
 
-  '@tanstack/virtual-core@3.22.3':
-    resolution: {integrity: sha512-Xi9ArHnCkaOvHJPKZ88Lh+l2qxRVx9ehFQzIR81qx9+apyUDT/4HnxMqf1Q0w5bgSzvqpTVppJ6A6ey2+sODgQ==}
+  '@tanstack/virtual-core@3.22.4':
+    resolution: {integrity: sha512-U/6aRI1uLSthQrQW/ptzbTCPEWj7lb5/6N2afdxEJvCc8zwnoXOqJb66cHQSEzmJSGVoUSq9k7bQJi8vsI6EEw==}
 
   '@tanstack/vue-virtual@3.13.23':
     resolution: {integrity: sha512-b5jPluAR6U3eOq6GWAYSpj3ugnAIZgGR0e6aGAgyRse0Yu6MVQQ0ZWm9SArSXWtageogn6bkVD8D//c4IjW3xQ==}
@@ -5198,8 +5198,8 @@ packages:
   '@vue/shared@3.5.48':
     resolution: {integrity: sha512-ikUHOOKXU+tw2kbPWqEh++rIOXac/ruO7RCEn+iQV0QrtwZUTdBrfmx+i54QyNXLMx5FKxtXcX8jJolwA1WVgw==}
 
-  '@vuetify/v0@1.3.1':
-    resolution: {integrity: sha512-NilBnDvGotaP9CGIC+bK7YAcsaCvww9nOEWcPehAYqGqlOIp5xPXbDZUihK9FkoE+Jhz9ZIWUbd5plkMd43JDA==}
+  '@vuetify/v0@1.5.1':
+    resolution: {integrity: sha512-PBo0knBV2laczo03IbHqmwUXVOxkpgIkCv5F8w4GLLoiGi82yq5Mp21Ih7R0oTO+ivASDg6Vp8nDUR79nR57oA==}
     peerDependencies:
       '@adobe/leonardo-contrast-colors': '>=1.0.0'
       '@ant-design/colors': '>=7.0.0'
@@ -7209,8 +7209,8 @@ packages:
     resolution: {integrity: sha512-jumlc0BIUrS3qJGgIkWZsyfAM7NCWiBcCDhnd+3NNM5KbBmLTgHVfWBcg6W+rLUsIpzpERPsvwUP7CckAQSOoA==}
     engines: {node: '>=12'}
 
-  lucide-react@1.96.0:
-    resolution: {integrity: sha512-ctA7nWIg+xWPGZZDZbvoQuwelmaE0jFLu4NDujKRCLvIH49gV7K/IC0ed+B45YeKo3Gxkd7cEnbups/9k07hhw==}
+  lucide-react@1.97.0:
+    resolution: {integrity: sha512-2rQUrjTLA4C1kz0u7cG1TqnO01Ys80NhLFv0USPCGLTRc3O4gUkkYuePkyoxC1dxNpx05OiWggv76Wzm1GG5Pw==}
     peerDependencies:
       '@types/react': '*'
       react: ^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0
@@ -7648,8 +7648,8 @@ packages:
     resolution: {integrity: sha512-5NPgf87AT2STgwa2ntRMr45jTKrYBGkVU36yT0ig/n/GMAa3oPqhZfIQ2kMEimReg0+t9kZViDVZ83qfVUlckg==}
     engines: {node: '>= 14'}
 
-  parcel@3.0.0-alpha.5:
-    resolution: {integrity: sha512-uSmM3tPUo316EhVJ4nB/fSRCqy9wT1tWDXfDKq4FvxPCbnzfYmCIIW8SWVFdhJnP1aiJRQcTmUsao6KZyCaCGg==}
+  parcel@3.0.0-alpha.6:
+    resolution: {integrity: sha512-pBuxZavHckzyq17vrtRSANnRsyaZ/UqYb8oeVB/r9dPLUpYJmDkisB/bo9Qfslryf2hpGDNbQDvlcVDy04fT1w==}
     engines: {node: '>= 18'}
     hasBin: true
 
@@ -8775,8 +8775,8 @@ packages:
       '@swc/core': ^1.2.147
       webpack: '>=2'
 
-  swiper@14.5.0:
-    resolution: {integrity: sha512-d4fR/Dj27KfLksSpz9/Ji2PdZJZZPTLBP83vZGHfJEDuWBt8EPXMpy9aM7KEEE+oSWR7T2i7lfrgJMdaox8WSg==}
+  swiper@14.6.0:
+    resolution: {integrity: sha512-cTp3eCyec39oIWi14kboIwh0WSx133j3r8FgRf4m4YPQGZ1V5C866jMW2ma9QYqtB2N+KXtoREEm0bafGmUoLA==}
     engines: {node: '>= 4.7.0'}
 
   swr@2.5.1:
@@ -9191,8 +9191,8 @@ packages:
       typescript:
         optional: true
 
-  vuetify@4.4.2:
-    resolution: {integrity: sha512-ig9LyTQHs+vFc9uRgd3bYh5ZF0AWU2qb1Po7eqGDtb2CxdFMcMM9wRM+84f5fFUeShOYgCrmjtTdXuaDaIWByA==}
+  vuetify@4.4.3:
+    resolution: {integrity: sha512-Ipn6P0JuhlNvZzvdP3lAX2okQvXQieO1RNEI2qVaNNgEHIXFOKgHCC4EOqfBuMc3zAF1NMrXaFNs84HxtVC+Eg==}
     peerDependencies:
       typescript: '>=5.4'
       vite-plugin-vuetify: '>=2.1.0'
@@ -10322,7 +10322,7 @@ snapshots:
       '@floating-ui/react': 0.26.28(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@react-aria/focus': 3.21.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@react-aria/interactions': 3.27.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@tanstack/react-virtual': 3.15.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@tanstack/react-virtual': 3.15.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       use-sync-external-store: 1.6.0(react@19.3.1)
@@ -10696,28 +10696,28 @@ snapshots:
 
   '@pandacss/is-valid-prop@1.8.1': {}
 
-  '@parcel/parcel3-darwin-arm64@3.0.0-alpha.5':
+  '@parcel/parcel3-darwin-arm64@3.0.0-alpha.6':
     optional: true
 
-  '@parcel/parcel3-darwin-x64@3.0.0-alpha.5':
+  '@parcel/parcel3-darwin-x64@3.0.0-alpha.6':
     optional: true
 
-  '@parcel/parcel3-linux-arm64-musl@3.0.0-alpha.5':
+  '@parcel/parcel3-linux-arm64-musl@3.0.0-alpha.6':
     optional: true
 
-  '@parcel/parcel3-linux-arm64@3.0.0-alpha.5':
+  '@parcel/parcel3-linux-arm64@3.0.0-alpha.6':
     optional: true
 
-  '@parcel/parcel3-linux-x64-musl@3.0.0-alpha.5':
+  '@parcel/parcel3-linux-x64-musl@3.0.0-alpha.6':
     optional: true
 
-  '@parcel/parcel3-linux-x64@3.0.0-alpha.5':
+  '@parcel/parcel3-linux-x64@3.0.0-alpha.6':
     optional: true
 
-  '@parcel/parcel3-win32-arm64@3.0.0-alpha.5':
+  '@parcel/parcel3-win32-arm64@3.0.0-alpha.6':
     optional: true
 
-  '@parcel/parcel3-win32-x64@3.0.0-alpha.5':
+  '@parcel/parcel3-win32-x64@3.0.0-alpha.6':
     optional: true
 
   '@pmmmwh/react-refresh-webpack-plugin@0.6.3(react-refresh@0.19.0)(type-fest@5.10.0)(webpack-dev-server@6.4.1)(webpack@5.114.5)':
@@ -13227,9 +13227,9 @@ snapshots:
       - '@types/react'
       - react-dom
 
-  '@tanstack/react-virtual@3.15.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@tanstack/react-virtual@3.15.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@tanstack/virtual-core': 3.22.3
+      '@tanstack/virtual-core': 3.22.4
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
@@ -13251,7 +13251,7 @@ snapshots:
 
   '@tanstack/virtual-core@3.13.23': {}
 
-  '@tanstack/virtual-core@3.22.3': {}
+  '@tanstack/virtual-core@3.22.4': {}
 
   '@tanstack/vue-virtual@3.13.23(vue@3.5.48(typescript@7.1.2))':
     dependencies:
@@ -13682,7 +13682,7 @@ snapshots:
 
   '@vue/shared@3.5.48': {}
 
-  '@vuetify/v0@1.3.1(@ant-design/colors@8.0.1)(@floating-ui/dom@1.8.1)(@vue/devtools-api@8.2.1)(vue-i18n@11.7.3(vue@3.5.48(typescript@7.1.2)))(vue@3.5.48(typescript@7.1.2))':
+  '@vuetify/v0@1.5.1(@ant-design/colors@8.0.1)(@floating-ui/dom@1.8.1)(@vue/devtools-api@8.2.1)(vue-i18n@11.7.3(vue@3.5.48(typescript@7.1.2)))(vue@3.5.48(typescript@7.1.2))':
     dependencies:
       vue: 3.5.48(typescript@7.1.2)
     optionalDependencies:
@@ -16112,7 +16112,7 @@ snapshots:
 
   lru-cache@7.18.3: {}
 
-  lucide-react@1.96.0(@types/react@19.3.4)(react@19.3.1):
+  lucide-react@1.97.0(@types/react@19.3.4)(react@19.3.1):
     dependencies:
       react: 19.3.1
     optionalDependencies:
@@ -16714,16 +16714,16 @@ snapshots:
       degenerator: 5.0.1
       netmask: 2.0.2
 
-  parcel@3.0.0-alpha.5:
+  parcel@3.0.0-alpha.6:
     optionalDependencies:
-      '@parcel/parcel3-darwin-arm64': 3.0.0-alpha.5
-      '@parcel/parcel3-darwin-x64': 3.0.0-alpha.5
-      '@parcel/parcel3-linux-arm64': 3.0.0-alpha.5
-      '@parcel/parcel3-linux-arm64-musl': 3.0.0-alpha.5
-      '@parcel/parcel3-linux-x64': 3.0.0-alpha.5
-      '@parcel/parcel3-linux-x64-musl': 3.0.0-alpha.5
-      '@parcel/parcel3-win32-arm64': 3.0.0-alpha.5
-      '@parcel/parcel3-win32-x64': 3.0.0-alpha.5
+      '@parcel/parcel3-darwin-arm64': 3.0.0-alpha.6
+      '@parcel/parcel3-darwin-x64': 3.0.0-alpha.6
+      '@parcel/parcel3-linux-arm64': 3.0.0-alpha.6
+      '@parcel/parcel3-linux-arm64-musl': 3.0.0-alpha.6
+      '@parcel/parcel3-linux-x64': 3.0.0-alpha.6
+      '@parcel/parcel3-linux-x64-musl': 3.0.0-alpha.6
+      '@parcel/parcel3-win32-arm64': 3.0.0-alpha.6
+      '@parcel/parcel3-win32-x64': 3.0.0-alpha.6
 
   parent-module@1.0.1:
     dependencies:
@@ -18047,7 +18047,7 @@ snapshots:
       '@swc/counter': 0.1.3
       webpack: 5.114.5(@swc/core@1.16.32(@swc/helpers@0.5.23))(cssnano@5.1.15(postcss@8.5.35))(csso@4.2.0)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(svgo@2.8.2)(webpack-cli@8.0.0)
 
-  swiper@14.5.0: {}
+  swiper@14.6.0: {}
 
   swr@2.5.1(react@19.3.1):
     dependencies:
@@ -18421,9 +18421,9 @@ snapshots:
     optionalDependencies:
       typescript: 7.1.2
 
-  vuetify@4.4.2(@ant-design/colors@8.0.1)(@floating-ui/dom@1.8.1)(@vue/devtools-api@8.2.1)(typescript@7.1.2)(vue-i18n@11.7.3(vue@3.5.48(typescript@7.1.2)))(vue@3.5.48(typescript@7.1.2)):
+  vuetify@4.4.3(@ant-design/colors@8.0.1)(@floating-ui/dom@1.8.1)(@vue/devtools-api@8.2.1)(typescript@7.1.2)(vue-i18n@11.7.3(vue@3.5.48(typescript@7.1.2)))(vue@3.5.48(typescript@7.1.2)):
     dependencies:
-      '@vuetify/v0': 1.3.1(@ant-design/colors@8.0.1)(@floating-ui/dom@1.8.1)(@vue/devtools-api@8.2.1)(vue-i18n@11.7.3(vue@3.5.48(typescript@7.1.2)))(vue@3.5.48(typescript@7.1.2))
+      '@vuetify/v0': 1.5.1(@ant-design/colors@8.0.1)(@floating-ui/dom@1.8.1)(@vue/devtools-api@8.2.1)(vue-i18n@11.7.3(vue@3.5.48(typescript@7.1.2)))(vue@3.5.48(typescript@7.1.2))
       vue: 3.5.48(typescript@7.1.2)
     optionalDependencies:
       typescript: 7.1.2
